@@ -57,7 +57,7 @@ public class TravelOffer {
     private BigDecimal price;
 
     @Column(name = "available_places")
-    private int availablePlaces;
+    private Integer availablePlaces;
 
     @Column(nullable = false)
     private boolean active = true;
