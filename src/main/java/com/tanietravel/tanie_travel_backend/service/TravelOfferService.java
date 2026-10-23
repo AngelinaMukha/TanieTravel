@@ -18,7 +18,8 @@ public class TravelOfferService {
 
     @Transactional(readOnly = true)
     public List<TravelOfferResponse> getAllActiveOffers() {
-        return travelOfferRepository.findByActiveTrue()
+        return travelOfferRepository
+                .findByActiveTrueOrderByCreatedAtDesc()
                 .stream()
                 .map(this::toResponse)
                 .toList();
