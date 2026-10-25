@@ -1,5 +1,6 @@
 package com.tanietravel.tanie_travel_backend.entity;
 
+import com.tanietravel.tanie_travel_backend.enums.CurrencyCode;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -67,6 +68,13 @@ public class TravelOffer {
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
+
+    @Column(name = "room_type", length = 200, nullable = false)
+    private String roomType = "Standard";
+
+    @Column(name = "currency", length = 3, nullable = false)
+    @Enumerated(EnumType.STRING)
+    private CurrencyCode currency = CurrencyCode.PLN;
 
     @PrePersist //before inserts
     public void onCreate() {

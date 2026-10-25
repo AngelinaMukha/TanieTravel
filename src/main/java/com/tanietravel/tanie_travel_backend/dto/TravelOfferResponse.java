@@ -1,5 +1,7 @@
 package com.tanietravel.tanie_travel_backend.dto;
 
+import com.tanietravel.tanie_travel_backend.enums.CurrencyCode;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -26,7 +28,10 @@ public record TravelOfferResponse(
         Integer adults,
         Integer children,
         BigDecimal price,
+        CurrencyCode currency,
         Integer availablePlaces,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        String roomType
+
 ) {
 }

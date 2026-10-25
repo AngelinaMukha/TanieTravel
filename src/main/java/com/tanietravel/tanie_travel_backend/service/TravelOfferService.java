@@ -64,8 +64,10 @@ public class TravelOfferService {
                 offer.getAdults(),
                 offer.getChildren(),
                 offer.getPrice(),
+                offer.getCurrency(),
                 offer.getAvailablePlaces(),
-                offer.getCreatedAt()
+                offer.getCreatedAt(),
+                offer.getRoomType()
         );
     }
 }
