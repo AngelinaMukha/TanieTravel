@@ -44,7 +44,7 @@ public class TravelOffer {
     @Column(name = "return_date", nullable = false)
     private LocalDate returnDate;
 
-    @Column(nullable = false)
+    @Column(nullable = false, insertable = false, updatable = false)
     private Integer nights;
 
     @Column(nullable = false)

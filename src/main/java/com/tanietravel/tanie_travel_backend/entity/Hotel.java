@@ -30,7 +30,7 @@ public class Hotel {
 
     private Integer stars;
 
-    @Column(precision = 3, scale = 2)
+    @Column(precision = 4, scale = 2)
     private BigDecimal rating;
 
     @Column(length = 300)
@@ -45,4 +45,5 @@ public class Hotel {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "destination_id", nullable = false)
     private Destination destination;
+
 }

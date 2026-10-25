@@ -2,10 +2,13 @@ package com.tanietravel.tanie_travel_backend.service;
 
 import com.tanietravel.tanie_travel_backend.dto.TravelOfferResponse;
 import com.tanietravel.tanie_travel_backend.entity.TravelOffer;
+import com.tanietravel.tanie_travel_backend.enums.OfferSort;
 import com.tanietravel.tanie_travel_backend.repository.TravelOfferRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.swing.*;
 import java.util.List;
 
 @Service
@@ -17,9 +20,22 @@ public class TravelOfferService {
     }
 
     @Transactional(readOnly = true)
-    public List<TravelOfferResponse> getAllActiveOffers() {
-        return travelOfferRepository
-                .findByActiveTrueOrderByCreatedAtDesc()
+    public List<TravelOfferResponse> getAllActiveOffers(OfferSort sortOption) {
+        Sort sort = switch (sortOption) {
+            case NEWEST ->
+                    Sort.by(Sort.Direction.DESC, "createdAt");
+
+            case LOWEST_PRICE ->
+                    Sort.by(Sort.Direction.ASC, "price");
+
+            case NEAREST_DEPARTURE ->
+                    Sort.by(Sort.Direction.ASC, "departureDate");
+
+            case BEST_RATING ->
+                    Sort.by(Sort.Direction.DESC, "hotel.rating");
+        };
+
+        return travelOfferRepository.findByActiveTrue(sort)
                 .stream()
                 .map(this::toResponse)
                 .toList();
