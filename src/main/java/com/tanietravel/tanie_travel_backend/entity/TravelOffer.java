@@ -39,6 +39,10 @@ public class TravelOffer {
     @JoinColumn(name = "meal_type_id", nullable = false)
     private MealType mealType;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "travel_path_id")
+    private TravelPath travelPath;
+
     @Column(name = "departure_date", nullable = false)
     private LocalDate departureDate;
 
