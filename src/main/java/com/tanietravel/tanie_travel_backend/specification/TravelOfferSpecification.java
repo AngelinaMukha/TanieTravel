@@ -1,4 +1,4 @@
-package specification;
+package com.tanietravel.tanie_travel_backend.specification;
 
 import com.tanietravel.tanie_travel_backend.dto.OfferSearchCriteria;
 import com.tanietravel.tanie_travel_backend.entity.TravelOffer;

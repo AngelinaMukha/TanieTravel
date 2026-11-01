@@ -1,15 +1,13 @@
 package com.tanietravel.tanie_travel_backend.controller;
 
 import com.tanietravel.tanie_travel_backend.dto.OfferSearchCriteria;
+import com.tanietravel.tanie_travel_backend.dto.TravelOfferDetailsResponse;
 import com.tanietravel.tanie_travel_backend.dto.TravelOfferResponse;
 import com.tanietravel.tanie_travel_backend.enums.OfferSort;
 import com.tanietravel.tanie_travel_backend.service.TravelOfferService;
 import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -21,6 +19,11 @@ public class TravelOfferController {
 
     public TravelOfferController(TravelOfferService travelOfferService) {
         this.travelOfferService = travelOfferService;
+    }
+
+    @GetMapping("/{offerId}")
+    public TravelOfferDetailsResponse getOfferById(@PathVariable Long offerId) {
+        return travelOfferService.getTravelOfferById(offerId);
     }
 
     @GetMapping

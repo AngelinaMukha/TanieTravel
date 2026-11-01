@@ -1,10 +1,16 @@
 package com.tanietravel.tanie_travel_backend.service;
 
+import com.tanietravel.tanie_travel_backend.dto.FlightSegmentResponse;
 import com.tanietravel.tanie_travel_backend.dto.OfferSearchCriteria;
+import com.tanietravel.tanie_travel_backend.dto.TravelOfferDetailsResponse;
 import com.tanietravel.tanie_travel_backend.dto.TravelOfferResponse;
+import com.tanietravel.tanie_travel_backend.entity.FlightSegment;
 import com.tanietravel.tanie_travel_backend.entity.TravelOffer;
 import com.tanietravel.tanie_travel_backend.enums.OfferSort;
+import com.tanietravel.tanie_travel_backend.exception.ResourceNotFoundException;
+import com.tanietravel.tanie_travel_backend.repository.FlightSegmentRepository;
 import com.tanietravel.tanie_travel_backend.repository.TravelOfferRepository;
+import com.tanietravel.tanie_travel_backend.specification.TravelOfferSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -12,14 +18,17 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import specification.TravelOfferSpecification;
+
+import java.util.List;
 
 @Service
 public class TravelOfferService {
     private final TravelOfferRepository travelOfferRepository;
+    private final FlightSegmentRepository flightSegmentRepository;
 
-    public TravelOfferService(TravelOfferRepository travelOfferRepository) {
+    public TravelOfferService(TravelOfferRepository travelOfferRepository, FlightSegmentRepository flightSegmentRepository) {
         this.travelOfferRepository = travelOfferRepository;
+        this.flightSegmentRepository = flightSegmentRepository;
     }
 
     @Transactional(readOnly = true)
@@ -39,10 +48,32 @@ public class TravelOfferService {
 
         return travelOfferRepository
                 .findAll(specification, pageable)
-                .map(this::toResponse);
+                .map(this::toOfferResponse);
     }
 
-    private TravelOfferResponse toResponse(TravelOffer offer) {
+    @Transactional(readOnly = true)
+    public TravelOfferDetailsResponse getTravelOfferById(Long id) {
+        TravelOffer travelOffer = travelOfferRepository.findByIdAndActiveTrue(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Travel offer is not found, with id: " + id));
+        List<FlightSegmentResponse> flightSegments;
+        if (travelOffer.getTravelPath() == null) {
+            flightSegments = List.of();
+        } else {
+            flightSegments = flightSegmentRepository
+                    .findByTravelPathIdOrderByDirectionAscSegmentOrderAsc(travelOffer.getTravelPath().getId())
+                    .stream()
+                    .map(this::toFlightSegmentResponse)
+                    .toList();
+        }
+
+        return new TravelOfferDetailsResponse(
+                toOfferResponse(travelOffer),
+                flightSegments
+        );
+    }
+
+    private TravelOfferResponse toOfferResponse(TravelOffer offer) {
         return new TravelOfferResponse(
                 offer.getId(),
                 offer.getExternalId(),
@@ -69,6 +100,20 @@ public class TravelOfferService {
                 offer.getAvailablePlaces(),
                 offer.getCreatedAt(),
                 offer.getRoomType()
+        );
+    }
+
+    private FlightSegmentResponse toFlightSegmentResponse(FlightSegment flightSegment) {
+        return new FlightSegmentResponse(
+                flightSegment.getId(),
+                flightSegment.getDirection(),
+                flightSegment.getSegmentOrder(),
+                flightSegment.getDepartureAirportCode(),
+                flightSegment.getArrivalAirportCode(),
+                flightSegment.getDepartureAt(),
+                flightSegment.getArrivalAt(),
+                flightSegment.getAirlineCode(),
+                flightSegment.getFlightNumber()
         );
     }
 }
