@@ -5,13 +5,14 @@ import com.tanietravel.tanie_travel_backend.dto.TravelOfferResponse;
 import com.tanietravel.tanie_travel_backend.entity.TravelOffer;
 import com.tanietravel.tanie_travel_backend.enums.OfferSort;
 import com.tanietravel.tanie_travel_backend.repository.TravelOfferRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import specification.TravelOfferSpecification;
-
-import java.util.List;
 
 @Service
 public class TravelOfferService {
@@ -22,7 +23,7 @@ public class TravelOfferService {
     }
 
     @Transactional(readOnly = true)
-    public List<TravelOfferResponse> getAllActiveOffers(OfferSearchCriteria criteria, OfferSort sortOption) {
+    public Page<TravelOfferResponse> getAllActiveOffers(OfferSearchCriteria criteria, OfferSort sortOption, int page, int size) {
         Specification<TravelOffer> specification = TravelOfferSpecification.withCriteria(criteria);
 
         Sort sort = switch (sortOption) {
@@ -34,12 +35,11 @@ public class TravelOfferService {
 
             case BEST_RATING -> Sort.by(Sort.Direction.DESC, "hotel.rating");
         };
+        Pageable pageable = PageRequest.of(page, size, sort);
 
         return travelOfferRepository
-                .findAll(specification, sort)
-                .stream()
-                .map(this::toResponse)
-                .toList();
+                .findAll(specification, pageable)
+                .map(this::toResponse);
     }
 
     private TravelOfferResponse toResponse(TravelOffer offer) {

@@ -4,6 +4,7 @@ import com.tanietravel.tanie_travel_backend.dto.OfferSearchCriteria;
 import com.tanietravel.tanie_travel_backend.dto.TravelOfferResponse;
 import com.tanietravel.tanie_travel_backend.enums.OfferSort;
 import com.tanietravel.tanie_travel_backend.service.TravelOfferService;
+import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/offers")
@@ -24,7 +24,7 @@ public class TravelOfferController {
     }
 
     @GetMapping
-    public List<TravelOfferResponse> getAllActiveOffers(
+    public Page<TravelOfferResponse> getAllActiveOffers(
             @RequestParam(required = false)
             Long departureCityId,
 
@@ -66,7 +66,9 @@ public class TravelOfferController {
             @RequestParam(required = false)
             Long mealTypeId,
 
-            @RequestParam(defaultValue = "NEWEST") OfferSort sort
+            @RequestParam(defaultValue = "NEWEST") OfferSort sort,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
     ) {
 
         OfferSearchCriteria criteria = new OfferSearchCriteria(
@@ -85,6 +87,6 @@ public class TravelOfferController {
                 mealTypeId
         );
 
-        return travelOfferService.getAllActiveOffers(criteria, sort);
+        return travelOfferService.getAllActiveOffers(criteria, sort, page, size);
     }
 }
