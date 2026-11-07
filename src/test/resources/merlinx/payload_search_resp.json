@@ -1,0 +1,2091 @@
+{
+  "regionList": {
+    "11:": {
+      "desc": "Egipt",
+      "regions": {
+        "11_64": {
+          "desc": "Hurghada",
+          "offer": {
+            "Base": {
+              "XCity": {
+                "Id": "745",
+                "Name": "Hurghada"
+              },
+              "XCode": {
+                "Id": 55,
+                "Name": "Long Beach Resort (ex Hilton Long Beach)"
+              },
+              "XCountry": {
+                "Id": "11",
+                "Name": "Egipt",
+                "IsoCode": "EGY"
+              },
+              "XRegion": {
+                "Id": "64",
+                "Name": "Hurghada"
+              },
+              "Availability": {
+                "base": "available",
+                "message": "",
+                "option": {
+                  "possible": false
+                },
+                "quota": {
+                  "possible": false
+                }
+              },
+              "BookingConditions": "",
+              "Candy": {
+                "Description": "",
+                "Types": [
+                  {
+                    "Id": 61,
+                    "Name": "Gwarancja niezmiennosci ceny"
+                  }
+                ]
+              },
+              "ComponentsCombinations": [
+                [
+                  "transport.flight",
+                  "accommodation.hotel"
+                ]
+              ],
+              "DatasetInfo": {
+                "name": "MerlinX szkoleniowy",
+                "private": true
+              },
+              "DepartureLocation": {
+                "Id": "0x4b72616bc3b377",
+                "Name": "Kraków"
+              },
+              "DestinationLocation": {
+                "Id": "11_64",
+                "Name": "Egipt / Hurghada"
+              },
+              "Duration": 8,
+              "InternalData": "523d3923533d4149234f3d323323483d3423313d34333134",
+              "NightsBeforeReturn": 7,
+              "OfferId": "pdJB_o4W0sJI6XkddRxoUNAAogGnFmmYBaNpM7-6huWm8uHYwUUSo23LNlFVacHl2xWPoqBE1FUlQwhdfE0QZIsCZQAVilGGABagJBSXIUHBEEGwUYDrkEywSrBBwB3BwCAGMDRQ4R|MERT|Mnx8",
+              "Omnibus": {
+                "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261024/1a716699805a36933bfba86e5a6f2e1d8c14512a36dcb36515569c1e5db158fa?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMSN59qVh-QVM"
+              },
+              "Operator": "MERT",
+              "OperatorDesc": "MerlinX szkoleniowy",
+              "OriginalPrice": {
+                "FirstPerson": {
+                  "amount": "2456.00",
+                  "currency": "PLN"
+                },
+                "Total": {
+                  "amount": "1228.00",
+                  "currency": "PLN"
+                }
+              },
+              "Price": {
+                "FirstPerson": {
+                  "amount": "4912.00",
+                  "currency": "PLN",
+                  "details": {
+                    "TFGIncluded": false
+                  }
+                },
+                "Total": {
+                  "amount": "2456.00",
+                  "currency": "PLN",
+                  "details": {
+                    "TFGIncluded": false
+                  }
+                }
+              },
+              "Resident": "noinformation",
+              "ReturnDate": "2026-10-31",
+              "StartDate": "2026-10-24",
+              "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/4/main.webp",
+              "Transfer": "yes",
+              "XType": "Accommodation"
+            },
+            "Accommodation": {
+              "XCity": {
+                "Id": "745",
+                "Name": "Hurghada"
+              },
+              "XCode": {
+                "Id": 55,
+                "Name": "Long Beach Resort (ex Hilton Long Beach)"
+              },
+              "XCountry": {
+                "Id": "11",
+                "Name": "Egipt"
+              },
+              "XRegion": {
+                "Id": "64",
+                "Name": "Hurghada"
+              },
+              "Attributes": [
+                "location_seaside_resorts",
+                "location_directly_on_the_beach",
+                "location_near_airport",
+                "facility_free_wifi",
+                "facility_wellness",
+                "facility_home_appliances",
+                "facility_parking",
+                "facility_for_families_with_childrens",
+                "facility_fitness_or_gym",
+                "facility_outdoor_pool",
+                "facility_kindergarten",
+                "facility_water_slides",
+                "facility_facilities_for_disabled",
+                "facility_internet_access",
+                "facility_air_conditioning",
+                "facility_night_life",
+                "activity_animation_for_adults",
+                "activity_sport",
+                "activity_tennis",
+                "activity_minigolf",
+                "activity_water_sports",
+                "activity_diving",
+                "activity_windsurfing",
+                "activity_sailing"
+              ],
+              "BuildRenovationYear": 2010,
+              "Category": 4,
+              "Code": "4",
+              "DistanceToAirport": 0,
+              "DistanceToBeach": 206,
+              "DistanceToCityCenter": 15766,
+              "DistanceToSlope": 99999,
+              "Features": [
+                {
+                  "Id": 126,
+                  "Name": ""
+                }
+              ],
+              "Location": {
+                "Coords": [
+                  27.082407,
+                  33.859886
+                ],
+                "geoSearchDistance": 0
+              },
+              "Name": "Hurghada Long Beach Resort",
+              "Nights": 7,
+              "Room": {
+                "Id": "9",
+                "Name": "Standard pokój 2 osobowy z dostawką"
+              },
+              "Service": {
+                "Id": "A",
+                "Name": "All Inclusive"
+              },
+              "Type": {
+                "Id": "H",
+                "Name": "Hotel"
+              },
+              "XService": {
+                "Id": 1,
+                "Name": "Wszystko w cenie"
+              }
+            },
+            "Transport": {
+              "Flight": {
+                "AirlineType": "gds",
+                "Luggage": "yes",
+                "Out": [
+                  {
+                    "Departure": {
+                      "Code": "KRK",
+                      "Date": "2026-10-24",
+                      "Name": "Kraków",
+                      "Time": "08:15"
+                    },
+                    "Destination": {
+                      "Code": "HRG",
+                      "Date": "2026-10-24",
+                      "Name": "Hurghada",
+                      "Time": "11:50"
+                    }
+                  }
+                ],
+                "Ret": [
+                  {
+                    "Departure": {
+                      "Code": "HRG",
+                      "Date": "2026-10-31",
+                      "Name": "Hurghada",
+                      "Time": "17:20"
+                    },
+                    "Destination": {
+                      "Code": "KRK",
+                      "Date": "2026-10-31",
+                      "Name": "Kraków",
+                      "Time": "20:50"
+                    }
+                  }
+                ],
+                "Stops": "no"
+              }
+            },
+            "Online": null
+          }
+        }
+      }
+    },
+    "3:": {
+      "desc": "Bułgaria",
+      "regions": {
+        "3_200": {
+          "desc": "Słoneczny Brzeg",
+          "offer": {
+            "Base": {
+              "XCity": {
+                "Id": "7869",
+                "Name": "Słoneczny Brzeg"
+              },
+              "XCode": {
+                "Id": 7918,
+                "Name": "Azurro (ex. MPM Azurro)"
+              },
+              "XCountry": {
+                "Id": "3",
+                "Name": "Bułgaria",
+                "IsoCode": "BGR"
+              },
+              "XRegion": {
+                "Id": "200",
+                "Name": "Słoneczny Brzeg"
+              },
+              "Availability": {
+                "base": "available",
+                "message": "",
+                "option": {
+                  "possible": false
+                },
+                "quota": {
+                  "possible": false
+                }
+              },
+              "BookingConditions": "",
+              "ComponentsCombinations": [
+                [
+                  "transport.flight",
+                  "accommodation.hotel"
+                ]
+              ],
+              "DatasetInfo": {
+                "name": "MerlinX szkoleniowy",
+                "private": true
+              },
+              "DepartureLocation": {
+                "Id": "0x576172737a617761",
+                "Name": "Warszawa"
+              },
+              "DestinationLocation": {
+                "Id": "3_200",
+                "Name": "Bułgaria / Słoneczny Brzeg"
+              },
+              "Duration": 8,
+              "InternalData": "523d313223533d4842234f3d333223483d3623313d35343030",
+              "NightsBeforeReturn": 7,
+              "OfferId": "pkMJ99CN9YKT2YVsHA0ZKIAAogCFvfJkCqQtJ4D-3r-fPj61Y6Ez5c2fux-1cP-iqIjXUqBE1FUlQwhdfE0QZIwh1QAVi9FWABagJIQnIUHBEGGwYYFLkE9wSrBDQBzSQCAGM0HdUs|MERT|Mnx8",
+              "Omnibus": {
+                "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261009/085bdf2640aa42d2780fedebf9f3e3eb563a133e5cd9fbb1fb570ffa2a888d75?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMR84o2DMrgVb"
+              },
+              "Operator": "MERT",
+              "OperatorDesc": "MerlinX szkoleniowy",
+              "OriginalPrice": {
+                "FirstPerson": {
+                  "amount": "1889.00",
+                  "currency": "PLN"
+                },
+                "Total": {
+                  "amount": "944.50",
+                  "currency": "PLN"
+                }
+              },
+              "Price": {
+                "FirstPerson": {
+                  "amount": "3778.00",
+                  "currency": "PLN",
+                  "details": {
+                    "TFGIncluded": false
+                  }
+                },
+                "Total": {
+                  "amount": "1889.00",
+                  "currency": "PLN",
+                  "details": {
+                    "TFGIncluded": false
+                  }
+                }
+              },
+              "Resident": "noinformation",
+              "ReturnDate": "2026-10-16",
+              "StartDate": "2026-10-09",
+              "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/6/main.webp",
+              "Transfer": "yes",
+              "XType": "Accommodation"
+            },
+            "Accommodation": {
+              "XCity": {
+                "Id": "7869",
+                "Name": "Słoneczny Brzeg"
+              },
+              "XCode": {
+                "Id": 7918,
+                "Name": "Azurro (ex. MPM Azurro)"
+              },
+              "XCountry": {
+                "Id": "3",
+                "Name": "Bułgaria"
+              },
+              "XRegion": {
+                "Id": "200",
+                "Name": "Słoneczny Brzeg"
+              },
+              "Attributes": [
+                "location_seaside_resorts",
+                "location_directly_on_the_beach",
+                "location_near_airport",
+                "location_near_the_center",
+                "location_without_passport_from_pl",
+                "facility_free_wifi",
+                "facility_wellness",
+                "facility_parking",
+                "facility_for_families_with_childrens",
+                "facility_fitness_or_gym",
+                "facility_outdoor_pool",
+                "facility_indoor_pool",
+                "facility_kindergarten",
+                "facility_facilities_for_disabled",
+                "facility_internet_access",
+                "facility_air_conditioning",
+                "facility_night_life",
+                "activity_bicycles",
+                "activity_animation_for_adults",
+                "activity_sport",
+                "activity_water_sports",
+                "activity_diving",
+                "activity_riding",
+                "activity_windsurfing"
+              ],
+              "BuildRenovationYear": 2022,
+              "Category": 3,
+              "Code": "6",
+              "DistanceToAirport": 0,
+              "DistanceToBeach": 49,
+              "DistanceToCityCenter": 1298,
+              "DistanceToSlope": 99999,
+              "Features": [
+                {
+                  "Id": 126,
+                  "Name": ""
+                }
+              ],
+              "Location": {
+                "Coords": [
+                  42.683899,
+                  27.709297
+                ],
+                "geoSearchDistance": 0
+              },
+              "Name": "Azurro Hotel",
+              "Nights": 7,
+              "Room": {
+                "Id": "12",
+                "Name": "Standard pokój 2 osobowy"
+              },
+              "Service": {
+                "Id": "H",
+                "Name": "Śniadania i obiadokolacje"
+              },
+              "Type": {
+                "Id": "H",
+                "Name": "Hotel"
+              },
+              "XService": {
+                "Id": 2,
+                "Name": "Śniadanie i obiadokolacja"
+              }
+            },
+            "Transport": {
+              "Flight": {
+                "AirlineType": "gds",
+                "Luggage": "yes",
+                "Out": [
+                  {
+                    "Departure": {
+                      "Code": "WAW",
+                      "Date": "2026-10-09",
+                      "Name": "Warszawa",
+                      "Time": "11:00"
+                    },
+                    "Destination": {
+                      "Code": "BOJ",
+                      "Date": "2026-10-09",
+                      "Name": "Burgas",
+                      "Time": "13:15"
+                    }
+                  }
+                ],
+                "Ret": [
+                  {
+                    "Departure": {
+                      "Code": "BOJ",
+                      "Date": "2026-10-16",
+                      "Name": "Burgas",
+                      "Time": "15:15"
+                    },
+                    "Destination": {
+                      "Code": "WAW",
+                      "Date": "2026-10-16",
+                      "Name": "Warszawa",
+                      "Time": "17:30"
+                    }
+                  }
+                ],
+                "Stops": "no"
+              }
+            },
+            "Online": null
+          }
+        }
+      }
+    }
+  },
+  "offerList": {
+    "items": {
+      "pkMJ99CN9YKT2YVsHA0ZKI": {
+        "offer": {
+          "Base": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7918,
+              "Name": "Azurro (ex. MPM Azurro)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria",
+              "IsoCode": "BGR"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Availability": {
+              "base": "available",
+              "message": "",
+              "option": {
+                "possible": false
+              },
+              "quota": {
+                "possible": false
+              }
+            },
+            "BookingConditions": "",
+            "ComponentsCombinations": [
+              [
+                "transport.flight",
+                "accommodation.hotel"
+              ]
+            ],
+            "DatasetInfo": {
+              "name": "MerlinX szkoleniowy",
+              "private": true
+            },
+            "DepartureLocation": {
+              "Id": "0x576172737a617761",
+              "Name": "Warszawa"
+            },
+            "DestinationLocation": {
+              "Id": "3_200",
+              "Name": "Bułgaria / Słoneczny Brzeg"
+            },
+            "Duration": 8,
+            "EGuide": {
+              "RegionId": 41
+            },
+            "InternalData": "523d313223533d4842234f3d333223483d3623313d35343030",
+            "NightsBeforeReturn": 7,
+            "ObjectId": "7918",
+            "OfferId": "pkMJ99CN9YKT2YVsHA0ZKIAAogCFvfJkCqQtJ4D-3r-fPj61Y6Ez5c2fux-1cP-iqIjXUqBE1FUlQwhdfE0QZIwh1QAVi9FWABagJIQnIUHBEGGwYYFLkE9wSrBDQBzSQCAGM0HdUs|MERT|Mnx8",
+            "Omnibus": {
+              "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261009/085bdf2640aa42d2780fedebf9f3e3eb563a133e5cd9fbb1fb570ffa2a888d75?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMR84o2DMrgVb"
+            },
+            "Operator": "MERT",
+            "OperatorDesc": "MerlinX szkoleniowy",
+            "OriginalPrice": {
+              "FirstPerson": {
+                "amount": "1889.00",
+                "currency": "PLN"
+              },
+              "Total": {
+                "amount": "3778.00",
+                "currency": "PLN"
+              }
+            },
+            "Price": {
+              "FirstPerson": {
+                "amount": "1889.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              },
+              "Total": {
+                "amount": "3778.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              }
+            },
+            "Resident": "noinformation",
+            "ReturnDate": "2026-10-16",
+            "StartDate": "2026-10-09",
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/6/main.webp",
+            "Transfer": "yes",
+            "UniqueObjectId": "pkMJ99CN9YKT2YVsHA0ZKI",
+            "XType": "Accommodation"
+          },
+          "Accommodation": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7918,
+              "Name": "Azurro (ex. MPM Azurro)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Attributes": [
+              "location_seaside_resorts",
+              "location_directly_on_the_beach",
+              "location_near_airport",
+              "location_near_the_center",
+              "location_without_passport_from_pl",
+              "facility_free_wifi",
+              "facility_wellness",
+              "facility_parking",
+              "facility_for_families_with_childrens",
+              "facility_fitness_or_gym",
+              "facility_outdoor_pool",
+              "facility_indoor_pool",
+              "facility_kindergarten",
+              "facility_facilities_for_disabled",
+              "facility_internet_access",
+              "facility_air_conditioning",
+              "facility_night_life",
+              "activity_bicycles",
+              "activity_animation_for_adults",
+              "activity_sport",
+              "activity_water_sports",
+              "activity_diving",
+              "activity_riding",
+              "activity_windsurfing"
+            ],
+            "BuildRenovationYear": 2022,
+            "Category": 3,
+            "Code": "6",
+            "DistanceToAirport": 0,
+            "DistanceToBeach": 49,
+            "DistanceToCityCenter": 1298,
+            "DistanceToSlope": 99999,
+            "ExtTripAdvisor": {
+              "count": 0,
+              "description": "",
+              "image": "",
+              "rating": 0,
+              "review": ""
+            },
+            "Features": [
+              {
+                "Id": 126,
+                "Name": ""
+              }
+            ],
+            "Location": {
+              "Coords": [
+                42.683899,
+                27.709297
+              ],
+              "geoSearchDistance": 0
+            },
+            "Name": "Azurro Hotel",
+            "Nights": 7,
+            "Room": {
+              "Id": "12",
+              "Name": "Standard pokój 2 osobowy"
+            },
+            "Service": {
+              "Id": "H",
+              "Name": "Śniadania i obiadokolacje"
+            },
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/6/main.webp",
+            "Type": {
+              "Id": "H",
+              "Name": "Hotel"
+            },
+            "XService": {
+              "Id": 2,
+              "Name": "Śniadanie i obiadokolacja"
+            }
+          },
+          "Transport": {
+            "Flight": {
+              "AirlineType": "gds",
+              "Luggage": "yes",
+              "Out": [
+                {
+                  "Departure": {
+                    "Code": "WAW",
+                    "Date": "2026-10-09",
+                    "Name": "Warszawa",
+                    "Time": "11:00"
+                  },
+                  "Destination": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-09",
+                    "Name": "Burgas",
+                    "Time": "13:15"
+                  }
+                }
+              ],
+              "Ret": [
+                {
+                  "Departure": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-16",
+                    "Name": "Burgas",
+                    "Time": "15:15"
+                  },
+                  "Destination": {
+                    "Code": "WAW",
+                    "Date": "2026-10-16",
+                    "Name": "Warszawa",
+                    "Time": "17:30"
+                  }
+                }
+              ],
+              "Stops": "no"
+            }
+          },
+          "Online": {
+            "actions": [
+              {
+                "action": "checktransport",
+                "fieldList": [
+                  "Transport.*",
+                  "Accommodation.AvailableRoomsCount"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              },
+              {
+                "action": "checkstatus",
+                "fieldList": [
+                  "Base.Availability",
+                  "Base.Price",
+                  "Base.OriginalPrice",
+                  "Payment.Schedule"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              }
+            ]
+          }
+        },
+        "sortKeyValue": [
+          "00377800"
+        ]
+      },
+      "pHAtDa60WM4Irbe4mHrUGd": {
+        "offer": {
+          "Base": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7588,
+              "Name": "Nobel (Sunny Beach)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria",
+              "IsoCode": "BGR"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Availability": {
+              "base": "available",
+              "message": "",
+              "option": {
+                "possible": false
+              },
+              "quota": {
+                "possible": false
+              }
+            },
+            "BookingConditions": "",
+            "Candy": {
+              "Description": "",
+              "Types": [
+                {
+                  "Id": 61,
+                  "Name": "Gwarancja niezmiennosci ceny"
+                }
+              ]
+            },
+            "ComponentsCombinations": [
+              [
+                "transport.flight",
+                "accommodation.hotel"
+              ]
+            ],
+            "DatasetInfo": {
+              "name": "MerlinX szkoleniowy",
+              "private": true
+            },
+            "DepartureLocation": {
+              "Id": "0x4b61746f77696365",
+              "Name": "Katowice"
+            },
+            "DestinationLocation": {
+              "Id": "3_200",
+              "Name": "Bułgaria / Słoneczny Brzeg"
+            },
+            "Duration": 8,
+            "EGuide": {
+              "RegionId": 41
+            },
+            "InternalData": "523d313023533d4149234f3d323423483d3523313d34333836",
+            "NightsBeforeReturn": 7,
+            "ObjectId": "7588",
+            "OfferId": "pHAtDa60WM4Irbe4mHrUGdAAogSIqeOi6-6SZmUz97es9zyAUSEsAufcxdD25IMFMYBnUqBE1FUlQwhdfE0QZI5iJQAVitFGABagJBSXIUHBEFGwUYDrkE5gWrBBsBiRwCAGN92FeU|MERT|Mnx8",
+            "Omnibus": {
+              "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261003/488a9e3a2ebee92666533f7b7acf73c8051212c02e7dcc5d0f6e483053180675?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMWUBzi6naN-N"
+            },
+            "Operator": "MERT",
+            "OperatorDesc": "MerlinX szkoleniowy",
+            "OriginalPrice": {
+              "FirstPerson": {
+                "amount": "4454.00",
+                "currency": "PLN"
+              },
+              "Total": {
+                "amount": "8908.00",
+                "currency": "PLN"
+              }
+            },
+            "Price": {
+              "FirstPerson": {
+                "amount": "2227.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              },
+              "Total": {
+                "amount": "4454.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              }
+            },
+            "Resident": "noinformation",
+            "ReturnDate": "2026-10-10",
+            "StartDate": "2026-10-03",
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/5/main.webp",
+            "Transfer": "yes",
+            "UniqueObjectId": "pHAtDa60WM4Irbe4mHrUGd",
+            "XType": "Accommodation"
+          },
+          "Accommodation": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7588,
+              "Name": "Nobel (Sunny Beach)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Attributes": [
+              "location_seaside_resorts",
+              "location_directly_on_the_beach",
+              "location_near_airport",
+              "location_near_the_center",
+              "location_without_passport_from_pl",
+              "facility_free_wifi",
+              "facility_wellness",
+              "facility_parking",
+              "facility_for_families_with_childrens",
+              "facility_fitness_or_gym",
+              "facility_outdoor_pool",
+              "facility_indoor_pool",
+              "facility_internet_access",
+              "facility_air_conditioning",
+              "facility_night_life",
+              "activity_animation_for_adults",
+              "activity_sport",
+              "activity_water_sports"
+            ],
+            "BuildRenovationYear": 2012,
+            "Category": 5,
+            "Code": "5",
+            "DistanceToAirport": 0,
+            "DistanceToBeach": 329,
+            "DistanceToCityCenter": 2707,
+            "DistanceToSlope": 99999,
+            "ExtTripAdvisor": {
+              "count": 0,
+              "description": "",
+              "image": "",
+              "rating": 0,
+              "review": ""
+            },
+            "Features": [
+              {
+                "Id": 126,
+                "Name": ""
+              }
+            ],
+            "Location": {
+              "Coords": [
+                42.671246,
+                27.707882
+              ],
+              "geoSearchDistance": 0
+            },
+            "Name": "Hotel Nobel",
+            "Nights": 7,
+            "Room": {
+              "Id": "10",
+              "Name": "Standard pokój 2 osobowy"
+            },
+            "Service": {
+              "Id": "A",
+              "Name": "All Inclusive"
+            },
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/5/main.webp",
+            "Type": {
+              "Id": "H",
+              "Name": "Hotel"
+            },
+            "XService": {
+              "Id": 1,
+              "Name": "Wszystko w cenie"
+            }
+          },
+          "Transport": {
+            "Flight": {
+              "AirlineType": "gds",
+              "Luggage": "yes",
+              "Out": [
+                {
+                  "Departure": {
+                    "Code": "KTW",
+                    "Date": "2026-10-03",
+                    "Name": "Katowice",
+                    "Time": "05:35"
+                  },
+                  "Destination": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-03",
+                    "Name": "Burgas",
+                    "Time": "07:55"
+                  }
+                }
+              ],
+              "Ret": [
+                {
+                  "Departure": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-10",
+                    "Name": "Burgas",
+                    "Time": "10:25"
+                  },
+                  "Destination": {
+                    "Code": "KTW",
+                    "Date": "2026-10-10",
+                    "Name": "Katowice",
+                    "Time": "12:50"
+                  }
+                }
+              ],
+              "Stops": "no"
+            }
+          },
+          "Online": {
+            "actions": [
+              {
+                "action": "checktransport",
+                "fieldList": [
+                  "Transport.*",
+                  "Accommodation.AvailableRoomsCount"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              },
+              {
+                "action": "checkstatus",
+                "fieldList": [
+                  "Base.Availability",
+                  "Base.Price",
+                  "Base.OriginalPrice",
+                  "Payment.Schedule"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              }
+            ]
+          }
+        },
+        "sortKeyValue": [
+          "00445400"
+        ]
+      }
+    },
+    "more": true,
+    "pageBookmark": "Nl9NRVJUXzEyX0hfRl9ILGI1MDM3Y2YxMzlmMTJjNzFmNmMyZTUxZjMxZDkyYzRhLGU3OWE1ZDE2NjJlZDk5MzY0MTJhMDhmYThlMThmNGY0LGI1NzgzMDRkYTZjMGFhMTA5YjE0OTFlNjNkYjNhNGRiLDU2M2ExMzNlNWNkOWZiYjFmYjU3MGZmYTJhODg4ZDc1LDNkMDViY2E0MGExZjNhMGEwZjQwNmNmZTE0OTU3ZmEwLDFlNzk4YmZlODgxNWU0NmFkMTMwMzIyY2U1NWVhNzQwLDFhYWRjYWQ4MjNiM2U1YWNmNzk3MjY1OGU1NmEyN2NlLGY2MjM5MTk0ZDlhNGY0MGRiNjc3NWY5YWM1ZDc2MDFlLDZfTUVSVF8xMl9GX0ZfSCw2X01FUlRfMTJfQV9GX0gsNV9NRVJUXzEwX0FfRl9ILGY5ZDljZWZjYjg0NTNhODE5MTQyOTJjYTMwMWQxMzBhLDIwZGRmYzA4ZmUzYzM4YjdjMTNlMzlkOGNjMzAyM2Q4LGU2YjVmMzMxNTMzYThkNDg2ZTc0MmJkNGZmMGZkMDBlLDA1MTIxMmMwMmU3ZGNjNWQwZjZlNDgzMDUzMTgwNjc1OjEsMiwzLDQsNSw2LDcsOCw5OjEwLDMsNCw1LDIsNiw3LDgsOToxMSwzLDQsNSwyLDYsNyw4LDk6MTIsMTMsMTQsMTUsMTYsMyw0",
+    "sortKeyOrderAscending": [
+      true
+    ]
+  },
+  "fieldValues": {
+    "Accommodation.Attributes": [
+      "facility_home_appliances",
+      "facility_kindergarten",
+      "facility_water_slides",
+      "activity_sport",
+      "facility_wellness",
+      "activity_minigolf",
+      "activity_animation_for_adults",
+      "activity_windsurfing",
+      "activity_riding",
+      "activity_tennis",
+      "facility_outdoor_pool",
+      "facility_internet_access",
+      "facility_free_wifi",
+      "facility_air_conditioning",
+      "activity_diving",
+      "location_near_airport",
+      "location_near_the_center",
+      "facility_parking",
+      "facility_facilities_for_disabled",
+      "facility_fitness_or_gym",
+      "activity_water_sports",
+      "location_seaside_resorts",
+      "activity_sailing",
+      "facility_night_life",
+      "location_directly_on_the_beach",
+      "activity_bicycles",
+      "facility_indoor_pool",
+      "facility_for_families_with_childrens",
+      "location_without_passport_from_pl"
+    ],
+    "Accommodation.BuildRenovationYear": [
+      2012,
+      2020,
+      2022,
+      2010
+    ],
+    "Accommodation.Category": [
+      "3",
+      "4",
+      "5"
+    ],
+    "Accommodation.Room": {
+      "8": "Family pokój rodzinny",
+      "9": "Standard pokój 2 osobowy z dostawką",
+      "10": "Standard pokój 2 osobowy",
+      "11": "Standard pokój 2 osobowy z widokiem na morze",
+      "12": "Standard pokój 2 osobowy"
+    },
+    "Accommodation.Type": {
+      "H": ""
+    },
+    "Accommodation.XCode": {
+      "55": "Long Beach Resort (ex Hilton Long Beach)",
+      "5299": "Pickalbatros Jungle Aqua Park Resort Neverland",
+      "7588": "Nobel (Sunny Beach)",
+      "7918": "Azurro (ex. MPM Azurro)"
+    },
+    "Accommodation.XService": {
+      "1": "Wszystko w cenie",
+      "2": "Śniadanie i obiadokolacje",
+      "6": "Pełne wyżywienie"
+    },
+    "Base.Catalog": [],
+    "Base.DepartureLocation": {
+      "0x4b61746f77696365": "Katowice",
+      "0x4b72616bc3b377": "Kraków",
+      "0x506f7a6e61c584": "Poznań",
+      "0x576172737a617761": "Warszawa"
+    },
+    "Base.NightsBeforeReturn": [
+      7,
+      14
+    ],
+    "Base.Operator": {
+      "MERT": "MerlinX szkoleniowy"
+    },
+    "Base.StartDate": [
+      "2026-10-17",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-02",
+      "2026-10-03",
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-16"
+    ],
+    "Base.XCity": {
+      "0x4875726768616461": "Hurghada",
+      "0x53c5826f6e65637a6e792042727a6567": "Słoneczny Brzeg"
+    }
+  },
+  "groupedList": {
+    "items": {
+      "55": {
+        "groupKeyValue": "55",
+        "offer": {
+          "Base": {
+            "XCity": {
+              "Id": "745",
+              "Name": "Hurghada"
+            },
+            "XCode": {
+              "Id": 55,
+              "Name": "Long Beach Resort (ex Hilton Long Beach)"
+            },
+            "XCountry": {
+              "Id": "11",
+              "Name": "Egipt",
+              "IsoCode": "EGY"
+            },
+            "XRegion": {
+              "Id": "64",
+              "Name": "Hurghada"
+            },
+            "Availability": {
+              "base": "available",
+              "message": "",
+              "option": {
+                "possible": false
+              },
+              "quota": {
+                "possible": false
+              }
+            },
+            "BookingConditions": "",
+            "Candy": {
+              "Description": "",
+              "Types": [
+                {
+                  "Id": 61,
+                  "Name": "Gwarancja niezmiennosci ceny"
+                }
+              ]
+            },
+            "ComponentsCombinations": [
+              [
+                "transport.flight",
+                "accommodation.hotel"
+              ]
+            ],
+            "DatasetInfo": {
+              "name": "MerlinX szkoleniowy",
+              "private": true
+            },
+            "DepartureLocation": {
+              "Id": "0x4b72616bc3b377",
+              "Name": "Kraków"
+            },
+            "DestinationLocation": {
+              "Id": "11_64",
+              "Name": "Egipt / Hurghada"
+            },
+            "Duration": 8,
+            "InternalData": "523d3923533d4149234f3d323323483d3423313d34333134",
+            "NightsBeforeReturn": 7,
+            "ObjectId": "55",
+            "OfferId": "pdJB_o4W0sJI6XkddRxoUNAAogGnFmmYBaNpM7-6huWm8uHYwUUSo23LNlFVacHl2xWPoqBE1FUlQwhdfE0QZIsCZQAVilGGABagJBSXIUHBEEGwUYDrkEywSrBBwB3BwCAGMDRQ4R|MERT|Mnx8",
+            "Omnibus": {
+              "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261024/1a716699805a36933bfba86e5a6f2e1d8c14512a36dcb36515569c1e5db158fa?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMSN59qVh-QVM"
+            },
+            "Operator": "MERT",
+            "OperatorDesc": "MerlinX szkoleniowy",
+            "OriginalPrice": {
+              "FirstPerson": {
+                "amount": "4912.00",
+                "currency": "PLN"
+              },
+              "Total": {
+                "amount": "9824.00",
+                "currency": "PLN"
+              }
+            },
+            "Price": {
+              "FirstPerson": {
+                "amount": "2456.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              },
+              "Total": {
+                "amount": "4912.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              }
+            },
+            "Resident": "noinformation",
+            "ReturnDate": "2026-10-31",
+            "StartDate": "2026-10-24",
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/4/main.webp",
+            "Transfer": "yes",
+            "UniqueObjectId": "pdJB_o4W0sJI6XkddRxoUN"
+          },
+          "Accommodation": {
+            "XCity": {
+              "Id": "745",
+              "Name": "Hurghada"
+            },
+            "XCode": {
+              "Id": 55,
+              "Name": "Long Beach Resort (ex Hilton Long Beach)"
+            },
+            "XCountry": {
+              "Id": "11",
+              "Name": "Egipt"
+            },
+            "XRegion": {
+              "Id": "64",
+              "Name": "Hurghada"
+            },
+            "Attributes": [
+              "location_seaside_resorts",
+              "location_directly_on_the_beach",
+              "location_near_airport",
+              "facility_free_wifi",
+              "facility_wellness",
+              "facility_home_appliances",
+              "facility_parking",
+              "facility_for_families_with_childrens",
+              "facility_fitness_or_gym",
+              "facility_outdoor_pool",
+              "facility_kindergarten",
+              "facility_water_slides",
+              "facility_facilities_for_disabled",
+              "facility_internet_access",
+              "facility_air_conditioning",
+              "facility_night_life",
+              "activity_animation_for_adults",
+              "activity_sport",
+              "activity_tennis",
+              "activity_minigolf",
+              "activity_water_sports",
+              "activity_diving",
+              "activity_windsurfing",
+              "activity_sailing"
+            ],
+            "BuildRenovationYear": 2010,
+            "Category": 4,
+            "Code": "4",
+            "DistanceToAirport": 0,
+            "DistanceToBeach": 206,
+            "DistanceToCityCenter": 15766,
+            "DistanceToSlope": 99999,
+            "ExtTripAdvisor": {
+              "count": 0,
+              "description": "",
+              "image": "",
+              "rating": 0,
+              "review": ""
+            },
+            "Features": [
+              {
+                "Id": 126,
+                "Name": ""
+              }
+            ],
+            "Location": {
+              "Coords": [
+                27.082407,
+                33.859886
+              ],
+              "geoSearchDistance": 0
+            },
+            "Name": "Hurghada Long Beach Resort",
+            "Nights": 7,
+            "Room": {
+              "Id": "9",
+              "Name": "Standard pokój 2 osobowy z dostawką"
+            },
+            "Service": {
+              "Id": "A",
+              "Name": "All Inclusive"
+            },
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/4/main.webp",
+            "Type": {
+              "Id": "H",
+              "Name": "Hotel"
+            },
+            "XService": {
+              "Id": 1,
+              "Name": "Wszystko w cenie"
+            }
+          },
+          "Transport": {
+            "Flight": {
+              "AirlineType": "gds",
+              "Luggage": "yes",
+              "Out": [
+                {
+                  "Departure": {
+                    "Code": "KRK",
+                    "Date": "2026-10-24",
+                    "Name": "Kraków",
+                    "Time": "08:15"
+                  },
+                  "Destination": {
+                    "Code": "HRG",
+                    "Date": "2026-10-24",
+                    "Name": "Hurghada",
+                    "Time": "11:50"
+                  }
+                }
+              ],
+              "Ret": [
+                {
+                  "Departure": {
+                    "Code": "HRG",
+                    "Date": "2026-10-31",
+                    "Name": "Hurghada",
+                    "Time": "17:20"
+                  },
+                  "Destination": {
+                    "Code": "KRK",
+                    "Date": "2026-10-31",
+                    "Name": "Kraków",
+                    "Time": "20:50"
+                  }
+                }
+              ],
+              "Stops": "no"
+            }
+          },
+          "Online": {
+            "actions": [
+              {
+                "action": "checktransport",
+                "fieldList": [
+                  "Transport.*",
+                  "Accommodation.AvailableRoomsCount"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              },
+              {
+                "action": "checkstatus",
+                "fieldList": [
+                  "Base.Availability",
+                  "Base.Price",
+                  "Base.OriginalPrice",
+                  "Payment.Schedule"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              }
+            ]
+          }
+        },
+        "sortKeyValue": [
+          4912
+        ]
+      },
+      "5299": {
+        "groupKeyValue": "5299",
+        "offer": {
+          "Base": {
+            "XCity": {
+              "Id": "745",
+              "Name": "Hurghada"
+            },
+            "XCode": {
+              "Id": 5299,
+              "Name": "Pickalbatros Jungle Aqua Park Resort Neverland"
+            },
+            "XCountry": {
+              "Id": "11",
+              "Name": "Egipt",
+              "IsoCode": "EGY"
+            },
+            "XRegion": {
+              "Id": "64",
+              "Name": "Hurghada"
+            },
+            "Availability": {
+              "base": "available",
+              "message": "",
+              "option": {
+                "possible": false
+              },
+              "quota": {
+                "possible": false
+              }
+            },
+            "BookingConditions": "",
+            "Candy": {
+              "Description": "",
+              "Types": [
+                {
+                  "Id": 61,
+                  "Name": "Gwarancja niezmiennosci ceny"
+                }
+              ]
+            },
+            "ComponentsCombinations": [
+              [
+                "transport.flight",
+                "accommodation.hotel"
+              ]
+            ],
+            "DatasetInfo": {
+              "name": "MerlinX szkoleniowy",
+              "private": true
+            },
+            "DepartureLocation": {
+              "Id": "0x4b72616bc3b377",
+              "Name": "Kraków"
+            },
+            "DestinationLocation": {
+              "Id": "11_64",
+              "Name": "Egipt / Hurghada"
+            },
+            "Duration": 8,
+            "InternalData": "523d3823533d4149234f3d323123483d3323313d34323038",
+            "NightsBeforeReturn": 7,
+            "ObjectId": "5299",
+            "OfferId": "p_KjDfTpE2cDYqgCPCwSfwAAogN5lrQfxKSgbip-BqcLemX4wUUSo23LNlFVacHl2xWPoqBE1FUlQwhdfE0QZI1jNQAVilGGABagJBSXIUHBEDGwUYDbkEzQSrBBwB8hsCAGP5u5-j|MERT|Mnx8",
+            "Omnibus": {
+              "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261024/37996b41fc4a4a06e2a7e06a70b7a65f8c14512a36dcb36515569c1e5db158fa?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMbMr8U72bv30"
+            },
+            "Operator": "MERT",
+            "OperatorDesc": "MerlinX szkoleniowy",
+            "OriginalPrice": {
+              "FirstPerson": {
+                "amount": "6614.00",
+                "currency": "PLN"
+              },
+              "Total": {
+                "amount": "13228.00",
+                "currency": "PLN"
+              }
+            },
+            "Price": {
+              "FirstPerson": {
+                "amount": "3307.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              },
+              "Total": {
+                "amount": "6614.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              }
+            },
+            "Resident": "noinformation",
+            "ReturnDate": "2026-10-31",
+            "StartDate": "2026-10-24",
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/3/main.webp",
+            "Transfer": "yes",
+            "UniqueObjectId": "p_KjDfTpE2cDYqgCPCwSfw"
+          },
+          "Accommodation": {
+            "XCity": {
+              "Id": "745",
+              "Name": "Hurghada"
+            },
+            "XCode": {
+              "Id": 5299,
+              "Name": "Pickalbatros Jungle Aqua Park Resort Neverland"
+            },
+            "XCountry": {
+              "Id": "11",
+              "Name": "Egipt"
+            },
+            "XRegion": {
+              "Id": "64",
+              "Name": "Hurghada"
+            },
+            "Attributes": [
+              "location_seaside_resorts",
+              "location_directly_on_the_beach",
+              "location_near_airport",
+              "facility_free_wifi",
+              "facility_wellness",
+              "facility_home_appliances",
+              "facility_parking",
+              "facility_for_families_with_childrens",
+              "facility_fitness_or_gym",
+              "facility_outdoor_pool",
+              "facility_kindergarten",
+              "facility_water_slides",
+              "facility_facilities_for_disabled",
+              "facility_internet_access",
+              "facility_air_conditioning",
+              "facility_night_life",
+              "activity_bicycles",
+              "activity_animation_for_adults",
+              "activity_sport",
+              "activity_tennis",
+              "activity_minigolf",
+              "activity_water_sports",
+              "activity_diving",
+              "activity_windsurfing"
+            ],
+            "BuildRenovationYear": 2020,
+            "Category": 4,
+            "Code": "3",
+            "DistanceToAirport": 0,
+            "DistanceToBeach": 1572,
+            "DistanceToCityCenter": 14437,
+            "DistanceToSlope": 99999,
+            "ExtTripAdvisor": {
+              "count": 0,
+              "description": "",
+              "image": "",
+              "rating": 0,
+              "review": ""
+            },
+            "Features": [
+              {
+                "Id": 33,
+                "Name": ""
+              }
+            ],
+            "Location": {
+              "Coords": [
+                27.090174,
+                33.823021
+              ],
+              "geoSearchDistance": 0
+            },
+            "Name": "Pickalbatros Jungle Aqua Park",
+            "Nights": 7,
+            "Room": {
+              "Id": "8",
+              "Name": "Family pokój rodzinny"
+            },
+            "Service": {
+              "Id": "A",
+              "Name": "All Inclusive"
+            },
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/3/main.webp",
+            "Type": {
+              "Id": "H",
+              "Name": "Hotel"
+            },
+            "XService": {
+              "Id": 1,
+              "Name": "Wszystko w cenie"
+            }
+          },
+          "Transport": {
+            "Flight": {
+              "AirlineType": "gds",
+              "Luggage": "yes",
+              "Out": [
+                {
+                  "Departure": {
+                    "Code": "KRK",
+                    "Date": "2026-10-24",
+                    "Name": "Kraków",
+                    "Time": "08:15"
+                  },
+                  "Destination": {
+                    "Code": "HRG",
+                    "Date": "2026-10-24",
+                    "Name": "Hurghada",
+                    "Time": "11:50"
+                  }
+                }
+              ],
+              "Ret": [
+                {
+                  "Departure": {
+                    "Code": "HRG",
+                    "Date": "2026-10-31",
+                    "Name": "Hurghada",
+                    "Time": "17:20"
+                  },
+                  "Destination": {
+                    "Code": "KRK",
+                    "Date": "2026-10-31",
+                    "Name": "Kraków",
+                    "Time": "20:50"
+                  }
+                }
+              ],
+              "Stops": "no"
+            }
+          },
+          "Online": {
+            "actions": [
+              {
+                "action": "checktransport",
+                "fieldList": [
+                  "Transport.*",
+                  "Accommodation.AvailableRoomsCount"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              },
+              {
+                "action": "checkstatus",
+                "fieldList": [
+                  "Base.Availability",
+                  "Base.Price",
+                  "Base.OriginalPrice",
+                  "Payment.Schedule"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              }
+            ]
+          }
+        },
+        "sortKeyValue": [
+          6614
+        ]
+      },
+      "7588": {
+        "groupKeyValue": "7588",
+        "offer": {
+          "Base": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7588,
+              "Name": "Nobel (Sunny Beach)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria",
+              "IsoCode": "BGR"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Availability": {
+              "base": "available",
+              "message": "",
+              "option": {
+                "possible": false
+              },
+              "quota": {
+                "possible": false
+              }
+            },
+            "BookingConditions": "",
+            "Candy": {
+              "Description": "",
+              "Types": [
+                {
+                  "Id": 61,
+                  "Name": "Gwarancja niezmiennosci ceny"
+                }
+              ]
+            },
+            "ComponentsCombinations": [
+              [
+                "transport.flight",
+                "accommodation.hotel"
+              ]
+            ],
+            "DatasetInfo": {
+              "name": "MerlinX szkoleniowy",
+              "private": true
+            },
+            "DepartureLocation": {
+              "Id": "0x4b61746f77696365",
+              "Name": "Katowice"
+            },
+            "DestinationLocation": {
+              "Id": "3_200",
+              "Name": "Bułgaria / Słoneczny Brzeg"
+            },
+            "Duration": 8,
+            "InternalData": "523d313023533d4149234f3d323423483d3523313d34333932",
+            "NightsBeforeReturn": 7,
+            "ObjectId": "7588",
+            "OfferId": "pmPWRgweWMKdOEfaHdwd0FAAogSIqeOi6-6SZmUz97es9zyPnZzvy4RTqBkUKSyjAdEwoqBE1FUlQwhdfE0QZI5iJQAVilGGABagJBSXIUHBEFGwUYDrkE6QWrBBsBjBwCAGNwxPNn|MERT|Mnx8",
+            "Omnibus": {
+              "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261024/488a9e3a2ebee92666533f7b7acf73c8f9d9cefcb8453a81914292ca301d130a?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMeVaqhuaY01y"
+            },
+            "Operator": "MERT",
+            "OperatorDesc": "MerlinX szkoleniowy",
+            "OriginalPrice": {
+              "FirstPerson": {
+                "amount": "4454.00",
+                "currency": "PLN"
+              },
+              "Total": {
+                "amount": "8908.00",
+                "currency": "PLN"
+              }
+            },
+            "Price": {
+              "FirstPerson": {
+                "amount": "2227.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              },
+              "Total": {
+                "amount": "4454.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              }
+            },
+            "Resident": "noinformation",
+            "ReturnDate": "2026-10-31",
+            "StartDate": "2026-10-24",
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/5/main.webp",
+            "Transfer": "yes",
+            "UniqueObjectId": "pmPWRgweWMKdOEfaHdwd0F"
+          },
+          "Accommodation": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7588,
+              "Name": "Nobel (Sunny Beach)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Attributes": [
+              "location_seaside_resorts",
+              "location_directly_on_the_beach",
+              "location_near_airport",
+              "location_near_the_center",
+              "location_without_passport_from_pl",
+              "facility_free_wifi",
+              "facility_wellness",
+              "facility_parking",
+              "facility_for_families_with_childrens",
+              "facility_fitness_or_gym",
+              "facility_outdoor_pool",
+              "facility_indoor_pool",
+              "facility_internet_access",
+              "facility_air_conditioning",
+              "facility_night_life",
+              "activity_animation_for_adults",
+              "activity_sport",
+              "activity_water_sports"
+            ],
+            "BuildRenovationYear": 2012,
+            "Category": 5,
+            "Code": "5",
+            "DistanceToAirport": 0,
+            "DistanceToBeach": 329,
+            "DistanceToCityCenter": 2707,
+            "DistanceToSlope": 99999,
+            "ExtTripAdvisor": {
+              "count": 0,
+              "description": "",
+              "image": "",
+              "rating": 0,
+              "review": ""
+            },
+            "Features": [
+              {
+                "Id": 126,
+                "Name": ""
+              }
+            ],
+            "Location": {
+              "Coords": [
+                42.671246,
+                27.707882
+              ],
+              "geoSearchDistance": 0
+            },
+            "Name": "Hotel Nobel",
+            "Nights": 7,
+            "Room": {
+              "Id": "10",
+              "Name": "Standard pokój 2 osobowy"
+            },
+            "Service": {
+              "Id": "A",
+              "Name": "All Inclusive"
+            },
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/5/main.webp",
+            "Type": {
+              "Id": "H",
+              "Name": "Hotel"
+            },
+            "XService": {
+              "Id": 1,
+              "Name": "Wszystko w cenie"
+            }
+          },
+          "Transport": {
+            "Flight": {
+              "AirlineType": "gds",
+              "Luggage": "yes",
+              "Out": [
+                {
+                  "Departure": {
+                    "Code": "KTW",
+                    "Date": "2026-10-24",
+                    "Name": "Katowice",
+                    "Time": "05:35"
+                  },
+                  "Destination": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-24",
+                    "Name": "Burgas",
+                    "Time": "07:55"
+                  }
+                }
+              ],
+              "Ret": [
+                {
+                  "Departure": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-31",
+                    "Name": "Burgas",
+                    "Time": "10:25"
+                  },
+                  "Destination": {
+                    "Code": "KTW",
+                    "Date": "2026-10-31",
+                    "Name": "Katowice",
+                    "Time": "12:50"
+                  }
+                }
+              ],
+              "Stops": "no"
+            }
+          },
+          "Online": {
+            "actions": [
+              {
+                "action": "checktransport",
+                "fieldList": [
+                  "Transport.*",
+                  "Accommodation.AvailableRoomsCount"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              },
+              {
+                "action": "checkstatus",
+                "fieldList": [
+                  "Base.Availability",
+                  "Base.Price",
+                  "Base.OriginalPrice",
+                  "Payment.Schedule"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              }
+            ]
+          }
+        },
+        "sortKeyValue": [
+          4454
+        ]
+      },
+      "7918": {
+        "groupKeyValue": "7918",
+        "offer": {
+          "Base": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7918,
+              "Name": "Azurro (ex. MPM Azurro)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria",
+              "IsoCode": "BGR"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Availability": {
+              "base": "available",
+              "message": "",
+              "option": {
+                "possible": false
+              },
+              "quota": {
+                "possible": false
+              }
+            },
+            "BookingConditions": "",
+            "ComponentsCombinations": [
+              [
+                "transport.flight",
+                "accommodation.hotel"
+              ]
+            ],
+            "DatasetInfo": {
+              "name": "MerlinX szkoleniowy",
+              "private": true
+            },
+            "DepartureLocation": {
+              "Id": "0x576172737a617761",
+              "Name": "Warszawa"
+            },
+            "DestinationLocation": {
+              "Id": "3_200",
+              "Name": "Bułgaria / Słoneczny Brzeg"
+            },
+            "Duration": 8,
+            "InternalData": "523d313223533d4842234f3d333223483d3623313d35343030",
+            "NightsBeforeReturn": 7,
+            "ObjectId": "7918",
+            "OfferId": "pkMJ99CN9YKT2YVsHA0ZKIAAogCFvfJkCqQtJ4D-3r-fPj61Y6Ez5c2fux-1cP-iqIjXUqBE1FUlQwhdfE0QZIwh1QAVi9FWABagJIQnIUHBEGGwYYFLkE9wSrBDQBzSQCAGM0HdUs|MERT|Mnx8",
+            "Omnibus": {
+              "URL": "https://omnibus.merlinx.eu/omnibusV1/MERT/20261009/085bdf2640aa42d2780fedebf9f3e3eb563a133e5cd9fbb1fb570ffa2a888d75?MjYwNjE2MTI1NS9CMkMvMzAzNzcvMR84o2DMrgVb"
+            },
+            "Operator": "MERT",
+            "OperatorDesc": "MerlinX szkoleniowy",
+            "OriginalPrice": {
+              "FirstPerson": {
+                "amount": "3778.00",
+                "currency": "PLN"
+              },
+              "Total": {
+                "amount": "7556.00",
+                "currency": "PLN"
+              }
+            },
+            "Price": {
+              "FirstPerson": {
+                "amount": "1889.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              },
+              "Total": {
+                "amount": "3778.00",
+                "currency": "PLN",
+                "details": {
+                  "TFGIncluded": false
+                }
+              }
+            },
+            "Resident": "noinformation",
+            "ReturnDate": "2026-10-16",
+            "StartDate": "2026-10-09",
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/6/main.webp",
+            "Transfer": "yes",
+            "UniqueObjectId": "pkMJ99CN9YKT2YVsHA0ZKI"
+          },
+          "Accommodation": {
+            "XCity": {
+              "Id": "7869",
+              "Name": "Słoneczny Brzeg"
+            },
+            "XCode": {
+              "Id": 7918,
+              "Name": "Azurro (ex. MPM Azurro)"
+            },
+            "XCountry": {
+              "Id": "3",
+              "Name": "Bułgaria"
+            },
+            "XRegion": {
+              "Id": "200",
+              "Name": "Słoneczny Brzeg"
+            },
+            "Attributes": [
+              "location_seaside_resorts",
+              "location_directly_on_the_beach",
+              "location_near_airport",
+              "location_near_the_center",
+              "location_without_passport_from_pl",
+              "facility_free_wifi",
+              "facility_wellness",
+              "facility_parking",
+              "facility_for_families_with_childrens",
+              "facility_fitness_or_gym",
+              "facility_outdoor_pool",
+              "facility_indoor_pool",
+              "facility_kindergarten",
+              "facility_facilities_for_disabled",
+              "facility_internet_access",
+              "facility_air_conditioning",
+              "facility_night_life",
+              "activity_bicycles",
+              "activity_animation_for_adults",
+              "activity_sport",
+              "activity_water_sports",
+              "activity_diving",
+              "activity_riding",
+              "activity_windsurfing"
+            ],
+            "BuildRenovationYear": 2022,
+            "Category": 3,
+            "Code": "6",
+            "DistanceToAirport": 0,
+            "DistanceToBeach": 49,
+            "DistanceToCityCenter": 1298,
+            "DistanceToSlope": 99999,
+            "ExtTripAdvisor": {
+              "count": 0,
+              "description": "",
+              "image": "",
+              "rating": 0,
+              "review": ""
+            },
+            "Features": [
+              {
+                "Id": 126,
+                "Name": ""
+              }
+            ],
+            "Location": {
+              "Coords": [
+                42.683899,
+                27.709297
+              ],
+              "geoSearchDistance": 0
+            },
+            "Name": "Azurro Hotel",
+            "Nights": 7,
+            "Room": {
+              "Id": "12",
+              "Name": "Standard pokój 2 osobowy"
+            },
+            "Service": {
+              "Id": "H",
+              "Name": "Śniadania i obiadokolacje"
+            },
+            "ThumbUrl": "https://datacfstatic.merlinx.eu/T320/MERT/IMG/6/main.webp",
+            "Type": {
+              "Id": "H",
+              "Name": "Hotel"
+            },
+            "XService": {
+              "Id": 2,
+              "Name": "Śniadanie i obiadokolacja"
+            }
+          },
+          "Transport": {
+            "Flight": {
+              "AirlineType": "gds",
+              "Luggage": "yes",
+              "Out": [
+                {
+                  "Departure": {
+                    "Code": "WAW",
+                    "Date": "2026-10-09",
+                    "Name": "Warszawa",
+                    "Time": "11:00"
+                  },
+                  "Destination": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-09",
+                    "Name": "Burgas",
+                    "Time": "13:15"
+                  }
+                }
+              ],
+              "Ret": [
+                {
+                  "Departure": {
+                    "Code": "BOJ",
+                    "Date": "2026-10-16",
+                    "Name": "Burgas",
+                    "Time": "15:15"
+                  },
+                  "Destination": {
+                    "Code": "WAW",
+                    "Date": "2026-10-16",
+                    "Name": "Warszawa",
+                    "Time": "17:30"
+                  }
+                }
+              ],
+              "Stops": "no"
+            }
+          },
+          "Online": {
+            "actions": [
+              {
+                "action": "checktransport",
+                "fieldList": [
+                  "Transport.*",
+                  "Accommodation.AvailableRoomsCount"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              },
+              {
+                "action": "checkstatus",
+                "fieldList": [
+                  "Base.Availability",
+                  "Base.Price",
+                  "Base.OriginalPrice",
+                  "Payment.Schedule"
+                ],
+                "timestamp": "2026-06-16T12:55:01+02:00"
+              }
+            ]
+          }
+        },
+        "sortKeyValue": [
+          3778
+        ]
+      }
+    },
+    "more": false,
+    "pageBookmark": "NzkxOCw3NTg4LDU1LDUyOTk6MSwwOjIsMDozLDA6NCww",
+    "sortKeyOrderAscending": [
+      true
+    ]
+  },
+  "debug": ""
+}
