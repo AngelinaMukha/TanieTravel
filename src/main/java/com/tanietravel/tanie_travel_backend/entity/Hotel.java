@@ -46,4 +46,7 @@ public class Hotel {
     @JoinColumn(name = "destination_id", nullable = false)
     private Destination destination;
 
+    @Column(name = "thumbnail_url")
+    private String thumbnailUrl;
+
 }
