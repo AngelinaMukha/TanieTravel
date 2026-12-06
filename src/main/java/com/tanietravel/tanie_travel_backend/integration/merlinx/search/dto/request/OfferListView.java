@@ -13,6 +13,8 @@ public class OfferListView {
 
     private List<String> fieldList;
 
+    private String previousPageBookmark;
+
     //remove in future
     private Integer limit;
 

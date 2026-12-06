@@ -12,4 +12,6 @@ public interface TravelOfferRepository extends JpaRepository<TravelOffer, Long>,
     Optional<TravelOffer> findByExternalId(String externalId);
 
     Optional<TravelOffer> findByIdAndActiveTrue(Long id);
+
+    Optional<TravelOffer> findByLogicalOfferKey(String logicalOfferKey);
 }

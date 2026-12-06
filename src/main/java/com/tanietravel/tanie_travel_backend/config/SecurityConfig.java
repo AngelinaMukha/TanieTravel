@@ -12,7 +12,12 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/hotels/**",  "/api/offers/**").permitAll()
+                        .requestMatchers("/api/hotels/**",
+                                "/api/offers/**",
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs",
+                                "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
                 );
 

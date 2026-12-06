@@ -31,7 +31,8 @@ public record TravelOfferResponse(
         CurrencyCode currency,
         Integer availablePlaces,
         LocalDateTime createdAt,
-        String roomType
+        String roomType,
+        String hotelThumbnailUrl
 
 ) {
 }

@@ -63,7 +63,12 @@ class MerlinxLiveSearchTest {
                 BigDecimal.ZERO,
                 new BigDecimal("100000"),
                 "PLN",
-                null);
+                null,
+                "0x576172737a617761", // Warsaw
+                "11_64", // Hurghada
+                7,
+                14
+        );
     }
 
     private void printJson(String title, Object value) throws Exception {

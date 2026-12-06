@@ -34,6 +34,7 @@ public final class MerlinxSearchFields {
             "Accommodation.XCode",
             "Accommodation.Location",
             "Accommodation.AvailableRoomsCount",
+            "Accommodation.ThumbUrl",
 
             "Transport.Flight"
     );

@@ -21,7 +21,7 @@ public class TravelOffer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "external_id", nullable = false, unique = true, length = 100)
+    @Column(name = "external_id", nullable = false, unique = true, length = 800)
     private String externalId;
 
     @ManyToOne(fetch = FetchType.LAZY)

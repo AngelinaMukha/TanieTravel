@@ -29,4 +29,13 @@ public class SearchBase {
     @JsonProperty("Operator")
     private List<String> operator;
 
+    @JsonProperty("DepartureLocation")
+    private LocationCondition departureLocation;
+
+    @JsonProperty("DestinationLocation")
+    private LocationCondition destinationLocation;
+
+    @JsonProperty("NightsBeforeReturn")
+    private NightsRange nightsBeforeReturn;
+
 }

@@ -12,6 +12,10 @@ public record MerlinxSearchCriteria(
         BigDecimal minPrice,
         BigDecimal maxPrice,
         String currency,
-        List<String> operators
+        List<String> operators,
+        String departureLocationId,
+        String destinationLocationId,
+        Integer nightsMin,
+        Integer nightsMax
 ) {
 }

@@ -99,7 +99,8 @@ public class TravelOfferService {
                 offer.getCurrency(),
                 offer.getAvailablePlaces(),
                 offer.getCreatedAt(),
-                offer.getRoomType()
+                offer.getRoomType(),
+                offer.getHotel().getThumbnailUrl()
         );
     }
 

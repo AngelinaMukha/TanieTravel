@@ -11,9 +11,13 @@ import java.util.List;
 public class MerlinxSearchRequestFactory {
 
     public MerlinxTravelSearchRequest create(MerlinxSearchCriteria criteria) {
+        return create(criteria, null);
+    }
+
+    public MerlinxTravelSearchRequest create(MerlinxSearchCriteria criteria, String previousPageBookmark) {
         return MerlinxTravelSearchRequest.builder()
                 .conditions(buildConditions(criteria))
-                .views(buildViews())
+                .views(buildViews(previousPageBookmark))
                 .build();
     }
 
@@ -38,6 +42,22 @@ public class MerlinxSearchRequestFactory {
                 .currency(criteria.currency())
                 .componentsCombinations(buildComponentsCombinations())
                 .operator(criteria.operators())
+                .departureLocation(buildLocationCondition(criteria.departureLocationId()))
+                .destinationLocation(buildLocationCondition(criteria.destinationLocationId()))
+                .nightsBeforeReturn(buildNightsRange(criteria))
+                .build();
+    }
+
+    private NightsRange buildNightsRange(MerlinxSearchCriteria criteria) {
+        return NightsRange.builder()
+                .min(criteria.nightsMin())
+                .max(criteria.nightsMax())
+                .build();
+    }
+
+    private LocationCondition buildLocationCondition(String locationId) {
+        return LocationCondition.builder()
+                .ids(List.of(locationId))
                 .build();
     }
 
@@ -120,14 +140,15 @@ public class MerlinxSearchRequestFactory {
                 .build();
     }
 
-    private Views buildViews() {
+    private Views buildViews(String previousPageBookmark) {
         return Views.builder()
-                .offerList(buildOfferList())
+                .offerList(buildOfferList(previousPageBookmark))
                 .build();
     }
-    private OfferListView buildOfferList() {
+
+    private OfferListView buildOfferList(String previousPageBookmark) {
         return OfferListView.builder()
-                .limit(1)
+                .previousPageBookmark(previousPageBookmark)
                 .orderBy(MerlinxSearchFields.ORDER_BY_TOTAL_PRICE)
                 .fieldList(MerlinxSearchFields.OFFER_FIELDS)
                 .build();
