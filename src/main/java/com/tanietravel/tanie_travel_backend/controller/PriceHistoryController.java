@@ -1,6 +1,6 @@
 package com.tanietravel.tanie_travel_backend.controller;
 
-import com.tanietravel.tanie_travel_backend.dto.PriceHistoryResponse;
+import com.tanietravel.tanie_travel_backend.dto.PriceRecordResponse;
 import com.tanietravel.tanie_travel_backend.service.PriceHistoryService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,7 +20,7 @@ public class PriceHistoryController {
     }
 
     @GetMapping("/{offerId}/price-history")
-    public List<PriceHistoryResponse> getPriceHistory(@PathVariable Long offerId) {
+    public List<PriceRecordResponse> getPriceHistory(@PathVariable Long offerId) {
         return priceHistoryService.getPriceHistory(offerId);
     }
 }

@@ -73,7 +73,7 @@ public class MerlinxSyncService {
 
             numberOfPages++;
 
-        } while (more);
+        } while (numberOfPages<=3);
 
         persistOffers(cheapestOffers, criteria);
 

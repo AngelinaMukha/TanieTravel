@@ -1,25 +1,22 @@
 package com.tanietravel.tanie_travel_backend.service;
 
-import com.tanietravel.tanie_travel_backend.entity.PriceRecord;
 import com.tanietravel.tanie_travel_backend.entity.TravelOffer;
 import com.tanietravel.tanie_travel_backend.exception.ResourceNotFoundException;
-import com.tanietravel.tanie_travel_backend.repository.PriceRecordRepository;
 import com.tanietravel.tanie_travel_backend.repository.TravelOfferRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
 @Service
+@RequiredArgsConstructor
 public class TravelOfferSynchronizationService {
+
     private final TravelOfferRepository travelOfferRepository;
-    private final PriceRecordRepository priceRecordRepository;
+    private final PriceHistoryService priceHistoryService;
 
-    public TravelOfferSynchronizationService(TravelOfferRepository travelOfferRepository, PriceRecordRepository priceRecordRepository) {
-        this.travelOfferRepository = travelOfferRepository;
-        this.priceRecordRepository = priceRecordRepository;
-    }
-
+//    we already know which external MerlinX offer this is so Update only its price if the price changed
     @Transactional
     public boolean synchronizePrice(String externalId, BigDecimal newPrice) {
         TravelOffer offer = travelOfferRepository
@@ -33,12 +30,9 @@ public class TravelOfferSynchronizationService {
         }
         offer.setPrice(newPrice);
 
-        PriceRecord priceRecord = new PriceRecord();
-        priceRecord.setTravelOffer(offer);
-        priceRecord.setPrice(newPrice);
-        priceRecordRepository.save(priceRecord);
+        travelOfferRepository.save(offer);
+        priceHistoryService.recordPrice(offer);
 
         return true;
-
     }
 }

@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -18,15 +19,18 @@ public class PriceRecord {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "offer_price_profile_id", nullable = false)
+    private OfferPriceProfile offerPriceProfile;
+
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
-    @Column(name = "recorded_at", nullable = false)
+    @Column(name = "recorded_at", nullable = false, updatable = false)
     private LocalDateTime recordedAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "travel_offer_id", nullable = false)
-    private TravelOffer travelOffer;
+    @Column(name = "departure_date", nullable = false)
+    private LocalDate departureDate;
 
     @PrePersist
     public void onCreate() {

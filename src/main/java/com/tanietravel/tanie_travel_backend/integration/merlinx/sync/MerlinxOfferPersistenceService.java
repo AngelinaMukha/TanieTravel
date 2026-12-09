@@ -1,5 +1,6 @@
 package com.tanietravel.tanie_travel_backend.integration.merlinx.sync;
 
+import com.tanietravel.tanie_travel_backend.entity.OfferPriceProfile;
 import com.tanietravel.tanie_travel_backend.entity.TravelOffer;
 import com.tanietravel.tanie_travel_backend.entity.TravelPath;
 import com.tanietravel.tanie_travel_backend.enums.OfferAvailabilityStatus;
@@ -10,6 +11,7 @@ import com.tanietravel.tanie_travel_backend.integration.merlinx.search.factory.M
 import com.tanietravel.tanie_travel_backend.integration.merlinx.search.mapper.MerlinxTravelOfferMapper;
 import com.tanietravel.tanie_travel_backend.integration.merlinx.sync.model.MerlinxCatalogEntities;
 import com.tanietravel.tanie_travel_backend.repository.TravelOfferRepository;
+import com.tanietravel.tanie_travel_backend.service.OfferPriceProfileService;
 import com.tanietravel.tanie_travel_backend.service.PriceHistoryService;
 import com.tanietravel.tanie_travel_backend.util.ConversionUtils;
 import jakarta.transaction.Transactional;
@@ -32,6 +34,7 @@ public class MerlinxOfferPersistenceService {
     private final MerlinxTravelOfferMapper travelOfferMapper;
 
     private final PriceHistoryService priceHistoryService;
+    private final OfferPriceProfileService offerPriceProfileService;
 
     @Transactional
     public void persist(MerlinxOfferResponse response, MerlinxSearchCriteria criteria) {
@@ -44,13 +47,14 @@ public class MerlinxOfferPersistenceService {
                 .findByLogicalOfferKey(logicalOfferKey)
                 .orElseGet(TravelOffer::new);
 
-        BigDecimal previousPrice = travelOffer.getPrice();
-
         updateTravelOffer(travelOffer, response, catalog, travelPath, criteria, logicalOfferKey);
+
+        OfferPriceProfile profile = offerPriceProfileService.getOrCreateFor(travelOffer);
+        travelOffer.setOfferPriceProfile(profile);
 
         TravelOffer savedOffer = travelOfferRepository.save(travelOffer);
 
-        priceHistoryService.recordIfChanged(savedOffer, previousPrice);
+        priceHistoryService.recordPrice(savedOffer);
     }
 
     private void updateTravelOffer(TravelOffer travelOffer, MerlinxOfferResponse response, MerlinxCatalogEntities catalog,
