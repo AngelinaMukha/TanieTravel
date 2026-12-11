@@ -9,8 +9,8 @@ import java.util.Optional;
 
 public interface PriceRecordRepository extends JpaRepository<PriceRecord, Long> {
 
-    List<PriceRecord> findByOfferPriceProfileIdOrderByDepartureDateAscRecordedAtAsc(Long offerPriceProfileId);
+    List<PriceRecord> findByOfferPriceProfileIdOrderByDepartureDateAsc(Long offerPriceProfileId);
 
-    Optional<PriceRecord> findTopByOfferPriceProfileIdAndDepartureDateOrderByRecordedAtDesc(Long offerPriceProfileId,
-                                                                                            LocalDate departureDate);
+    Optional<PriceRecord> findByOfferPriceProfileIdAndDepartureDate(Long offerPriceProfileId,
+                                                                    LocalDate departureDate);
 }

@@ -74,7 +74,7 @@ public class MerlinxSyncService {
             numberOfPages++;
 
         } while (numberOfPages<=3);
-
+//TODO change when it's not mock tests vertion to: while (more);
         persistOffers(cheapestOffers, criteria);
 
         log.info("Sync finished. Destination: {}, pages: {}, unique offers: {}",

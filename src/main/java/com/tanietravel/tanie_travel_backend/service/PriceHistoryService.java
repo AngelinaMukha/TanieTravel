@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -31,18 +32,25 @@ public class PriceHistoryService {
     public void recordPrice(TravelOffer offer) {
         OfferPriceProfile profile = offer.getOfferPriceProfile();
 
-        Optional<PriceRecord> latestRecord = priceRecordRepository.findTopByOfferPriceProfileIdAndDepartureDateOrderByRecordedAtDesc(
-                profile.getId(), offer.getDepartureDate());
-
-        if (latestRecord.isPresent() && latestRecord.get().getPrice().compareTo(offer.getPrice()) == 0) {
-            return;
-        }
+        Optional<PriceRecord> cheapestRecord = priceRecordRepository.findByOfferPriceProfileIdAndDepartureDate(profile.getId(), offer.getDepartureDate());
 
         PriceRecord priceRecord = new PriceRecord();
 
-        priceRecord.setOfferPriceProfile(profile);
+        if (cheapestRecord.isPresent()) {
+            priceRecord = cheapestRecord.get();
+
+            if (priceRecord.getPrice().compareTo(offer.getPrice()) <= 0) {
+                return;
+            }
+        } else {
+            priceRecord.setOfferPriceProfile(profile);
+            priceRecord.setDepartureDate(offer.getDepartureDate());
+
+            profile.setPriceRecordsCount(profile.getPriceRecordsCount() + 1);
+        }
+
         priceRecord.setPrice(offer.getPrice());
-        priceRecord.setDepartureDate(offer.getDepartureDate());
+        priceRecord.setRecordedAt(LocalDateTime.now());
 
         priceRecordRepository.save(priceRecord);
 
@@ -57,7 +65,7 @@ public class PriceHistoryService {
 
         Long profileId = offer.getOfferPriceProfile().getId();
 
-        List<PriceRecord> records = priceRecordRepository.findByOfferPriceProfileIdOrderByDepartureDateAscRecordedAtAsc(profileId);
+        List<PriceRecord> records = priceRecordRepository.findByOfferPriceProfileIdOrderByDepartureDateAsc(profileId);
 
         List<PriceRecordResponse> response = new ArrayList<>();
 
@@ -69,14 +77,10 @@ public class PriceHistoryService {
     }
 
     private void updateProfileStatistics(OfferPriceProfile profile, BigDecimal newPrice) {
-
-        profile.setPriceRecordsCount(profile.getPriceRecordsCount() + 1);
-
         if (profile.getMinPriceAllTime() == null || newPrice.compareTo(profile.getMinPriceAllTime()) < 0) {
             profile.setMinPriceAllTime(newPrice);
         }
 
         offerPriceProfileRepository.save(profile);
     }
-
 }

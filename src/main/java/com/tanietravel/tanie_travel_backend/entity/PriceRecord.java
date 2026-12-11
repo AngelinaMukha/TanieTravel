@@ -26,16 +26,9 @@ public class PriceRecord {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
-    @Column(name = "recorded_at", nullable = false, updatable = false)
+    @Column(name = "recorded_at", nullable = false)
     private LocalDateTime recordedAt;
 
     @Column(name = "departure_date", nullable = false)
     private LocalDate departureDate;
-
-    @PrePersist
-    public void onCreate() {
-        if (recordedAt == null) {
-            recordedAt = LocalDateTime.now();
-        }
-    }
 }

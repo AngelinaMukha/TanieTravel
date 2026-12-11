@@ -17,10 +17,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -28,7 +28,9 @@ class PriceHistoryServiceTest {
 
     private static final BigDecimal PRICE_834 = new BigDecimal("834.00");
     private static final BigDecimal PRICE_790 = new BigDecimal("790.00");
+    private static final BigDecimal PRICE_750 = new BigDecimal("750.00");
     private static final LocalDate DEPARTURE_DATE = LocalDate.of(2027, 1, 15);
+    private static final LocalDateTime RECORDED_AT = LocalDateTime.of(2026, 12, 1, 12, 0);
 
     @Mock
     private PriceRecordRepository priceRecordRepository;
@@ -51,9 +53,10 @@ class PriceHistoryServiceTest {
     @Test
     void shouldRecordInitialPrice() {
         TravelOffer travelOffer = createTravelOffer(PRICE_834);
+        OfferPriceProfile profile = travelOffer.getOfferPriceProfile();
 
-        when(priceRecordRepository.findTopByOfferPriceProfileIdAndDepartureDateOrderByRecordedAtDesc(
-                travelOffer.getOfferPriceProfile().getId(), DEPARTURE_DATE)
+        when(priceRecordRepository.findByOfferPriceProfileIdAndDepartureDate(
+                profile.getId(), DEPARTURE_DATE)
         ).thenReturn(Optional.empty());
 
         priceHistoryService.recordPrice(travelOffer);
@@ -62,47 +65,78 @@ class PriceHistoryServiceTest {
 
         PriceRecord savedRecord = priceRecordCaptor.getValue();
 
-        assertSame(travelOffer.getOfferPriceProfile(), savedRecord.getOfferPriceProfile());
+        assertNull(savedRecord.getId());
+        assertSame(profile, savedRecord.getOfferPriceProfile());
         assertEquals(DEPARTURE_DATE, savedRecord.getDepartureDate());
+        assertNotNull(savedRecord.getRecordedAt());
         assertPriceEquals(PRICE_834, savedRecord.getPrice());
 
-        assertPriceEquals(PRICE_834, travelOffer.getOfferPriceProfile().getMinPriceAllTime());
-        assertEquals(1L, travelOffer.getOfferPriceProfile().getPriceRecordsCount());
+        assertPriceEquals(PRICE_834, profile.getMinPriceAllTime());
+        assertEquals(1L, profile.getPriceRecordsCount());
 
-        verify(offerPriceProfileRepository).save(travelOffer.getOfferPriceProfile());
+        verify(offerPriceProfileRepository).save(profile);
     }
 
     @Test
     void shouldNotRecordSamePrice() {
         TravelOffer travelOffer = createTravelOffer(PRICE_834);
+        OfferPriceProfile profile = travelOffer.getOfferPriceProfile();
+        profile.setMinPriceAllTime(PRICE_834);
+        profile.setPriceRecordsCount(1L);
 
-        PriceRecord latestRecord = new PriceRecord();
-        latestRecord.setPrice(new BigDecimal("834.0"));
+        PriceRecord cheapestRecord = createPriceRecord(profile, new BigDecimal("834.0"));
 
-        when(priceRecordRepository.findTopByOfferPriceProfileIdAndDepartureDateOrderByRecordedAtDesc(
-                travelOffer.getOfferPriceProfile().getId(), DEPARTURE_DATE)
-        ).thenReturn(Optional.of(latestRecord));
+        when(priceRecordRepository.findByOfferPriceProfileIdAndDepartureDate(
+                profile.getId(), DEPARTURE_DATE)
+        ).thenReturn(Optional.of(cheapestRecord));
 
         priceHistoryService.recordPrice(travelOffer);
 
         verify(priceRecordRepository, never()).save(any());
         verify(offerPriceProfileRepository, never()).save(any());
+
+        assertPriceEquals(PRICE_834, cheapestRecord.getPrice());
+        assertEquals(RECORDED_AT, cheapestRecord.getRecordedAt());
+        assertPriceEquals(PRICE_834, profile.getMinPriceAllTime());
+        assertEquals(1L, profile.getPriceRecordsCount());
     }
 
     @Test
-    void shouldRecordChangedPrice() {
-        TravelOffer travelOffer = createTravelOffer(PRICE_790);
+    void shouldNotRecordHigherPrice() {
+        TravelOffer travelOffer = createTravelOffer(PRICE_834);
+        OfferPriceProfile profile = travelOffer.getOfferPriceProfile();
+        profile.setMinPriceAllTime(PRICE_790);
+        profile.setPriceRecordsCount(1L);
 
+        PriceRecord cheapestRecord = createPriceRecord(profile, PRICE_790);
+
+        when(priceRecordRepository.findByOfferPriceProfileIdAndDepartureDate(
+                profile.getId(), DEPARTURE_DATE)
+        ).thenReturn(Optional.of(cheapestRecord));
+
+        priceHistoryService.recordPrice(travelOffer);
+
+        verify(priceRecordRepository, never()).save(any());
+        verify(offerPriceProfileRepository, never()).save(any());
+
+        assertPriceEquals(PRICE_790, cheapestRecord.getPrice());
+        assertEquals(RECORDED_AT, cheapestRecord.getRecordedAt());
+        assertPriceEquals(PRICE_790, profile.getMinPriceAllTime());
+        assertEquals(1L, profile.getPriceRecordsCount());
+    }
+
+    @Test
+    void shouldUpdateRecordWithLowerPrice() {
+        TravelOffer travelOffer = createTravelOffer(PRICE_790);
         OfferPriceProfile profile = travelOffer.getOfferPriceProfile();
         profile.setMinPriceAllTime(PRICE_834);
         profile.setPriceRecordsCount(1L);
 
-        PriceRecord latestRecord = new PriceRecord();
-        latestRecord.setPrice(PRICE_834);
+        PriceRecord cheapestRecord = createPriceRecord(profile, PRICE_834);
 
-        when(priceRecordRepository.findTopByOfferPriceProfileIdAndDepartureDateOrderByRecordedAtDesc(
+        when(priceRecordRepository.findByOfferPriceProfileIdAndDepartureDate(
                 profile.getId(), DEPARTURE_DATE)
-        ).thenReturn(Optional.of(latestRecord));
+        ).thenReturn(Optional.of(cheapestRecord));
 
         priceHistoryService.recordPrice(travelOffer);
 
@@ -110,9 +144,66 @@ class PriceHistoryServiceTest {
 
         PriceRecord savedRecord = priceRecordCaptor.getValue();
 
+        assertSame(cheapestRecord, savedRecord);
+        assertEquals(1L, savedRecord.getId());
         assertSame(profile, savedRecord.getOfferPriceProfile());
         assertEquals(DEPARTURE_DATE, savedRecord.getDepartureDate());
         assertPriceEquals(PRICE_790, savedRecord.getPrice());
+        assertTrue(savedRecord.getRecordedAt().isAfter(RECORDED_AT));
+
+        assertPriceEquals(PRICE_790, profile.getMinPriceAllTime());
+        assertEquals(1L, profile.getPriceRecordsCount());
+
+        verify(offerPriceProfileRepository).save(profile);
+    }
+
+    @Test
+    void shouldUpdateLowerPriceWithoutChangingProfileMinimum() {
+        TravelOffer travelOffer = createTravelOffer(PRICE_790);
+        OfferPriceProfile profile = travelOffer.getOfferPriceProfile();
+        profile.setMinPriceAllTime(PRICE_750);
+        profile.setPriceRecordsCount(2L);
+
+        PriceRecord cheapestRecord = createPriceRecord(profile, PRICE_834);
+
+        when(priceRecordRepository.findByOfferPriceProfileIdAndDepartureDate(
+                profile.getId(), DEPARTURE_DATE)
+        ).thenReturn(Optional.of(cheapestRecord));
+
+        priceHistoryService.recordPrice(travelOffer);
+
+        verify(priceRecordRepository).save(cheapestRecord);
+
+        assertPriceEquals(PRICE_790, cheapestRecord.getPrice());
+        assertTrue(cheapestRecord.getRecordedAt().isAfter(RECORDED_AT));
+        assertPriceEquals(PRICE_750, profile.getMinPriceAllTime());
+        assertEquals(2L, profile.getPriceRecordsCount());
+
+        verify(offerPriceProfileRepository).save(profile);
+    }
+
+    @Test
+    void shouldRecordPriceForNewDepartureDate() {
+        TravelOffer travelOffer = createTravelOffer(PRICE_834);
+        OfferPriceProfile profile = travelOffer.getOfferPriceProfile();
+        profile.setMinPriceAllTime(PRICE_790);
+        profile.setPriceRecordsCount(1L);
+
+        when(priceRecordRepository.findByOfferPriceProfileIdAndDepartureDate(
+                profile.getId(), DEPARTURE_DATE)
+        ).thenReturn(Optional.empty());
+
+        priceHistoryService.recordPrice(travelOffer);
+
+        verify(priceRecordRepository).save(priceRecordCaptor.capture());
+
+        PriceRecord savedRecord = priceRecordCaptor.getValue();
+
+        assertNull(savedRecord.getId());
+        assertSame(profile, savedRecord.getOfferPriceProfile());
+        assertEquals(DEPARTURE_DATE, savedRecord.getDepartureDate());
+        assertNotNull(savedRecord.getRecordedAt());
+        assertPriceEquals(PRICE_834, savedRecord.getPrice());
 
         assertPriceEquals(PRICE_790, profile.getMinPriceAllTime());
         assertEquals(2L, profile.getPriceRecordsCount());
@@ -131,6 +222,17 @@ class PriceHistoryServiceTest {
         travelOffer.setOfferPriceProfile(profile);
 
         return travelOffer;
+    }
+
+    private PriceRecord createPriceRecord(OfferPriceProfile profile, BigDecimal price) {
+        PriceRecord priceRecord = new PriceRecord();
+        priceRecord.setId(1L);
+        priceRecord.setOfferPriceProfile(profile);
+        priceRecord.setDepartureDate(DEPARTURE_DATE);
+        priceRecord.setPrice(price);
+        priceRecord.setRecordedAt(RECORDED_AT);
+
+        return priceRecord;
     }
 
     private void assertPriceEquals(BigDecimal expected, BigDecimal actual) {
