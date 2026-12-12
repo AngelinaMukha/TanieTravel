@@ -11,6 +11,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .csrf(csrf -> csrf.ignoringRequestMatchers(
+                        "/api/travel-requests",
+                        "/api/travel-requests/**"
+                ))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/hotels/**",
                                 "/api/offers/**",
@@ -19,6 +23,8 @@ public class SecurityConfig {
                                 "/v3/api-docs",
                                 "/api/catalog/**",
                                 "/api/demo/users/**",
+                                "/api/travel-requests",
+                                "/api/travel-requests/**",
                                 "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
                 );

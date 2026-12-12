@@ -32,7 +32,8 @@ public record TravelOfferResponse(
         Integer availablePlaces,
         LocalDateTime createdAt,
         String roomType,
-        String hotelThumbnailUrl
+        String hotelThumbnailUrl,
+        boolean active
 
 ) {
 }

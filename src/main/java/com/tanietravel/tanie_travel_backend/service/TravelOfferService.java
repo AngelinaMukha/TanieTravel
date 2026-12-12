@@ -7,9 +7,11 @@ import com.tanietravel.tanie_travel_backend.entity.TravelOffer;
 import com.tanietravel.tanie_travel_backend.enums.HotOfferPriceStatus;
 import com.tanietravel.tanie_travel_backend.enums.OfferSort;
 import com.tanietravel.tanie_travel_backend.exception.ResourceNotFoundException;
+import com.tanietravel.tanie_travel_backend.mapper.TravelOfferMapper;
 import com.tanietravel.tanie_travel_backend.repository.FlightSegmentRepository;
 import com.tanietravel.tanie_travel_backend.repository.TravelOfferRepository;
 import com.tanietravel.tanie_travel_backend.specification.TravelOfferSpecification;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -25,9 +27,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class TravelOfferService {
     private final TravelOfferRepository travelOfferRepository;
     private final FlightSegmentRepository flightSegmentRepository;
+    private final TravelOfferMapper travelOfferMapper;
 
     private static final int HOT_OFFERS_LIMIT = 60;
     private static final long MIN_HISTORY_RECORDS = 3L;
@@ -36,12 +40,6 @@ public class TravelOfferService {
 
     private static final BigDecimal SUPER_PRICE_PERCENT = new BigDecimal("3");
     private static final BigDecimal HOT_PRICE_PERCENT = new BigDecimal("5");
-
-
-    public TravelOfferService(TravelOfferRepository travelOfferRepository, FlightSegmentRepository flightSegmentRepository) {
-        this.travelOfferRepository = travelOfferRepository;
-        this.flightSegmentRepository = flightSegmentRepository;
-    }
 
     @Transactional(readOnly = true)
     public Page<TravelOfferResponse> getAllActiveOffers(OfferSearchCriteria criteria, OfferSort sortOption, int page, int size) {
@@ -60,7 +58,7 @@ public class TravelOfferService {
 
         return travelOfferRepository
                 .findAll(specification, pageable)
-                .map(this::toOfferResponse);
+                .map(travelOfferMapper::toResponse);
     }
 
     @Transactional(readOnly = true)
@@ -80,8 +78,9 @@ public class TravelOfferService {
             BigDecimal minimumPrice = profile.getMinPriceAllTime();
             BigDecimal differencePercent = calculateDifferencePercent(offer.getPrice(), minimumPrice);
             HotOfferPriceStatus priceStatus = resolvePriceStatus(differencePercent);
+            TravelOfferResponse travelOfferResponse = travelOfferMapper.toResponse(offer);
 
-            response.add(new HotOfferResponse(toOfferResponse(offer), minimumPrice, differencePercent, priceStatus));
+            response.add(new HotOfferResponse(travelOfferResponse, minimumPrice, differencePercent, priceStatus));
         }
 
         return response;
@@ -103,40 +102,11 @@ public class TravelOfferService {
                     .toList();
         }
 
-        return new TravelOfferDetailsResponse(
-                toOfferResponse(travelOffer),
-                flightSegments
-        );
-    }
+        TravelOfferResponse travelOfferResponse = travelOfferMapper.toResponse(travelOffer);
 
-    private TravelOfferResponse toOfferResponse(TravelOffer offer) {
-        return new TravelOfferResponse(
-                offer.getId(),
-                offer.getExternalId(),
-                offer.getHotel().getId(),
-                offer.getHotel().getName(),
-                offer.getHotel().getStars(),
-                offer.getHotel().getRating(),
-                offer.getHotel().getDestination().getId(),
-                offer.getHotel().getDestination().getName(),
-                offer.getHotel().getDestination().getCountry().getName(),
-                offer.getDepartureCity().getId(),
-                offer.getDepartureCity().getName(),
-                offer.getTourOperator().getId(),
-                offer.getTourOperator().getName(),
-                offer.getMealType().getId(),
-                offer.getMealType().getName(),
-                offer.getDepartureDate(),
-                offer.getReturnDate(),
-                offer.getNights(),
-                offer.getAdults(),
-                offer.getChildren(),
-                offer.getPrice(),
-                offer.getCurrency(),
-                offer.getAvailablePlaces(),
-                offer.getCreatedAt(),
-                offer.getRoomType(),
-                offer.getHotel().getThumbnailUrl()
+        return new TravelOfferDetailsResponse(
+                travelOfferResponse,
+                flightSegments
         );
     }
 
