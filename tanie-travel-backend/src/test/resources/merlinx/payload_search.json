@@ -1,0 +1,227 @@
+{
+  "conditions": {
+    "search": {
+      "Base": {
+        "ParticipantsList": [
+          {
+            "code": "ADULT",
+            "roomIndex": 0
+          },
+          {
+            "code": "ADULT",
+            "roomIndex": 0
+          }
+        ],
+        "Availability": [
+          "available",
+          "onrequest"
+        ],
+        "Price": {
+          "FirstPerson": {
+            "Min": 0
+          }
+        },
+        "StartDate": {
+          "Min": "2026-10-01",
+          "Max": "2026-10-31"
+        },
+        "Currency": "PLN",
+        "ComponentsCombinations": [
+          [
+            "transport.flight",
+            "accommodation.*"
+          ]
+        ],
+        "Operator": [
+          "MERT"
+        ]
+      }
+    },
+    "filter": {
+      "Content": {
+        "PhotosRequired": true
+      },
+      "Base": {
+        "Price": {
+          "FirstPerson": {
+            "Min": {
+              "amount": "500",
+              "currency": "PLN"
+            },
+            "Max": {
+              "amount": "5000",
+              "currency": "PLN"
+            }
+          }
+        }
+      }
+    }
+  },
+  "views": {
+    "unfilteredFieldValues": {
+      "fieldList": [
+        "Accommodation.Attributes",
+        "Accommodation.BuildRenovationYear",
+        "Accommodation.Category",
+        "Accommodation.Room",
+        "Accommodation.Type",
+        "Accommodation.XCode",
+        "Accommodation.XService",
+        "Base.Catalog",
+        "Base.DepartureLocation",
+        "Base.NightsBeforeReturn",
+        "Base.Operator",
+        "Base.StartDate",
+        "Base.XCity",
+        "Transport.*"
+      ]
+    },
+    "groupedList": {
+      "orderBy": [
+        "Base.Price.Total"
+      ]
+    },
+    "regionList": {
+      "fieldList": [
+        "Base.Allocations",
+        "Base.Availability",
+        "Base.BookingConditions",
+        "Base.Candy",
+        "Base.Catalog",
+        "Base.ComponentsCombinations",
+        "Base.DatasetInfo",
+        "Base.DepartureLocation",
+        "Base.DestinationLocation",
+        "Base.Duration",
+        "Base.InternalData",
+        "Base.NightsBeforeReturn",
+        "Base.ObjectId",
+        "Base.OfferId",
+        "Base.Omnibus",
+        "Base.Operator",
+        "Base.OperatorDesc",
+        "Base.OriginalPrice",
+        "Base.Price",
+        "Base.Promotion",
+        "Base.Refundable",
+        "Base.Resident",
+        "Base.ReturnDate",
+        "Base.StartDate",
+        "Base.ThumbUrl",
+        "Base.Transfer",
+        "Base.XCity",
+        "Base.XCode",
+        "Base.XCountry",
+        "Base.XRegion",
+        "Base.XType",
+        "Accommodation.Attributes",
+        "Accommodation.AvailableRoomsCount",
+        "Accommodation.BookBeds",
+        "Accommodation.BuildRenovationYear",
+        "Accommodation.Camp",
+        "Accommodation.Category",
+        "Accommodation.Code",
+        "Accommodation.DistanceToAirport",
+        "Accommodation.DistanceToBeach",
+        "Accommodation.DistanceToCityCenter",
+        "Accommodation.DistanceToSlope",
+        "Accommodation.ExtAgentAttributes",
+        "Accommodation.ExtMonthlyWeather",
+        "Accommodation.ExtTripAdvisor",
+        "Accommodation.Features",
+        "Accommodation.Location",
+        "Accommodation.Name",
+        "Accommodation.Nights",
+        "Accommodation.Opinions",
+        "Accommodation.Rating",
+        "Accommodation.Room",
+        "Accommodation.Rooms",
+        "Accommodation.Service",
+        "Accommodation.ThumbUrl",
+        "Accommodation.Type",
+        "Accommodation.XCity",
+        "Accommodation.XCode",
+        "Accommodation.XCountry",
+        "Accommodation.XRegion",
+        "Accommodation.XService",
+        "Transport.*"
+      ]
+    },
+    "offerList": {
+      "orderBy": [
+        "Base.Price.Total"
+      ],
+      "fieldList": [
+        "Base.Allocations",
+        "Base.Availability",
+        "Base.BookingConditions",
+        "Base.Candy",
+        "Base.Catalog",
+        "Base.ComponentsCombinations",
+        "Base.DatasetInfo",
+        "Base.DepartureLocation",
+        "Base.DestinationLocation",
+        "Base.Duration",
+        "Base.EGuide",
+        "Base.ExtCovidInfo",
+        "Base.InternalData",
+        "Base.LegacyOfferId",
+        "Base.NightsBeforeReturn",
+        "Base.ObjectId",
+        "Base.OfferId",
+        "Base.Omnibus",
+        "Base.Operator",
+        "Base.OperatorDesc",
+        "Base.OriginalPrice",
+        "Base.Price",
+        "Base.Promotion",
+        "Base.Refundable",
+        "Base.Resident",
+        "Base.ReturnDate",
+        "Base.StartDate",
+        "Base.ThumbUrl",
+        "Base.Transfer",
+        "Base.UniqueObjectId",
+        "Base.XCity",
+        "Base.XCode",
+        "Base.XCountry",
+        "Base.XRegion",
+        "Base.XType",
+        "Accommodation.Attributes",
+        "Accommodation.AvailableRoomsCount",
+        "Accommodation.BookBeds",
+        "Accommodation.BuildRenovationYear",
+        "Accommodation.Camp",
+        "Accommodation.Category",
+        "Accommodation.Code",
+        "Accommodation.DistanceToAirport",
+        "Accommodation.DistanceToBeach",
+        "Accommodation.DistanceToCityCenter",
+        "Accommodation.DistanceToSlope",
+        "Accommodation.ExtAgentAttributes",
+        "Accommodation.ExtMonthlyWeather",
+        "Accommodation.ExtTripAdvisor",
+        "Accommodation.Features",
+        "Accommodation.Location",
+        "Accommodation.Name",
+        "Accommodation.Nights",
+        "Accommodation.Opinions",
+        "Accommodation.Rating",
+        "Accommodation.Room",
+        "Accommodation.Rooms",
+        "Accommodation.Service",
+        "Accommodation.Supplementary",
+        "Accommodation.ThumbUrl",
+        "Accommodation.Type",
+        "Accommodation.XCity",
+        "Accommodation.XCode",
+        "Accommodation.XCountry",
+        "Accommodation.XRegion",
+        "Accommodation.XService",
+        "Transport.Bus",
+        "Transport.Flight",
+        "Transport.Train"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+ALTER TABLE travel_offer
+ALTER COLUMN external_id TYPE VARCHAR(800);

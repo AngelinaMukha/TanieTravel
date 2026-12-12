@@ -1,0 +1,5 @@
+ALTER TABLE travel_offer
+ADD COLUMN room_type VARCHAR(200) NOT NULL DEFAULT 'Standard';
+
+ALTER TABLE travel_offer
+ADD COLUMN currency VARCHAR(3) NOT NULL DEFAULT 'PLN';
