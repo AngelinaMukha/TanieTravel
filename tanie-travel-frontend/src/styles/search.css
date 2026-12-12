@@ -1,0 +1,269 @@
+.hero {
+    position: relative;
+
+    overflow: hidden;
+
+    padding:
+            78px
+            20px
+            72px;
+
+    background:
+            radial-gradient(
+                    circle at 10% 20%,
+                    rgba(79, 126, 255, 0.25),
+                    transparent 35%
+            ),
+            radial-gradient(
+                    circle at 90% 30%,
+                    rgba(61, 211, 166, 0.18),
+                    transparent 30%
+            ),
+            linear-gradient(
+                    135deg,
+                    #edf4ff 0%,
+                    #f7fbff 48%,
+                    #effaf7 100%
+            );
+}
+
+.hero__inner {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+.hero__content {
+    max-width: 720px;
+
+    margin-bottom: 38px;
+}
+
+.hero__badge {
+    display: inline-flex;
+
+    margin-bottom: 17px;
+
+    padding:
+            8px
+            13px;
+
+    border-radius: 999px;
+
+    color: #2059ca;
+    background: #dce8ff;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.hero h1 {
+    max-width: 750px;
+
+    margin: 0;
+
+    color: #172033;
+
+    font-size:
+            clamp(
+                    40px,
+                    6vw,
+                    66px
+            );
+
+    line-height: 1.03;
+
+    letter-spacing: -2.6px;
+}
+
+.hero__content p {
+    max-width: 620px;
+
+    margin:
+            22px
+            0
+            0;
+
+    color: #647084;
+
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hero__search-panel {
+    padding: 18px;
+
+    border:
+            1px solid
+            rgba(255, 255, 255, 0.9);
+
+    border-radius: 22px;
+
+    background:
+            rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+            0 20px 55px
+            rgba(36, 57, 98, 0.13);
+
+    backdrop-filter: blur(14px);
+}
+
+.search-form {
+    display: grid;
+
+    grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+    gap: 14px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.form-field label {
+    padding-left: 3px;
+
+    color: #687386;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    height: 50px;
+
+    padding:
+            0
+            13px;
+
+    border:
+            1px solid
+            #dde2eb;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    color: #172033;
+    background: white;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #4c7df2;
+
+    box-shadow:
+            0 0 0 4px
+            rgba(76, 125, 242, 0.12);
+}
+
+.form-field input:disabled,
+.form-field select:disabled {
+    cursor: not-allowed;
+
+    color: #8f98a8;
+    background: #f2f4f7;
+}
+
+.search-button {
+    align-self: end;
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 750;
+    background:
+            linear-gradient(
+                    135deg,
+                    #2467ef,
+                    #4b7df3
+            );
+    box-shadow:
+            0 8px 20px
+            rgba(36, 103, 239, 0.25);
+    cursor: pointer;
+    transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.search-button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+            0 11px 26px
+            rgba(36, 103, 239, 0.32);
+}
+
+.search-button:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    margin-top: 14px;
+
+    color: #b42318;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 950px) {
+    .search-form {
+        grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding:
+                52px
+                12px
+                46px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+
+        letter-spacing: -1.6px;
+    }
+
+    .hero__content p {
+        font-size: 16px;
+    }
+
+    .hero__search-panel {
+        padding: 14px;
+    }
+
+    .hero__badge {
+        align-items: center;
+        gap: 7px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+}

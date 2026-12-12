@@ -1,0 +1,105 @@
+.price-history {
+    min-width: 0;
+}
+
+.price-history h2 {
+    margin: 0 0 8px;
+    color: #172033;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.price-history__description {
+    margin: 0 0 6px;
+    color: #536176;
+    font-size: 14px;
+}
+
+.price-history__variant {
+    margin: 0;
+    color: #758094;
+    font-size: 13px;
+}
+
+.price-history__chart {
+    width: 100%;
+    min-width: 0;
+    margin: 30px 0;
+    font-size: 12px;
+}
+
+.price-history__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.price-history__stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid #e6e9ef;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.price-history__stats span {
+    color: #758094;
+    font-size: 13px;
+}
+
+.price-history__stats strong {
+    color: #172033;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.price-history__stats > div:first-child {
+    border-color: #d5e9dd;
+    background: #f0faf4;
+}
+
+.price-history__stats > div:first-child strong {
+    color: #187447;
+}
+
+.price-history__count,
+.price-history__note {
+    margin: 16px 0 0;
+    color: #758094;
+    font-size: 12px;
+}
+
+.price-history-tooltip {
+    padding: 14px 18px;
+    border: 1px solid #dce2ed;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(25, 39, 67, 0.12);
+    font-size: 13px;
+}
+
+.price-history-tooltip strong {
+    color: #172033;
+}
+
+.price-history-tooltip p {
+    margin: 6px 0;
+    color: #187447;
+    font-weight: 700;
+}
+
+.price-history-tooltip span {
+    color: #758094;
+}
+
+@media (max-width: 650px) {
+    .price-history__stats {
+        grid-template-columns: 1fr;
+    }
+
+    .price-history h2 {
+        font-size: 21px;
+    }
+}
